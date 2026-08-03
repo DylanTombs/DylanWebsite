@@ -1,0 +1,136 @@
+"use client";
+
+import { useMemo } from "react";
+
+const COLORS = ["rgba(20,20,19,0.06)", "#9be9a8", "#40c463", "#30a14e", "#216e39"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function seededLevel(seed: number): number {
+  const x = Math.sin(seed * 12.9898) * 43758.5453;
+  const frac = x - Math.floor(x);
+  if (frac < 0.32) return 0;
+  if (frac < 0.58) return 1;
+  if (frac < 0.78) return 2;
+  if (frac < 0.92) return 3;
+  return 4;
+}
+
+export function ContributionGraph() {
+  const weeks = useMemo(() => {
+    return Array.from({ length: 52 }, (_, w) =>
+      Array.from({ length: 7 }, (_, d) => ({
+        color: COLORS[seededLevel(w * 7 + d + 1)],
+      })),
+    );
+  }, []);
+
+  return (
+    <section
+      style={{
+        width: "100%",
+        background: "#faf9f5",
+        fontFamily: "var(--font-inter), system-ui, sans-serif",
+        boxSizing: "border-box",
+        padding: "60px var(--r-gutter)",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+      }}
+    >
+      <h2
+        style={{
+          fontFamily: "var(--font-fraunces), Georgia, serif",
+          fontWeight: 500,
+          fontSize: 32,
+          letterSpacing: "-0.01em",
+          color: "#141413",
+          margin: "0 0 40px",
+          textAlign: "center",
+        }}
+      >
+        A year of shipping.
+      </h2>
+
+      <div style={{ width: "100%", maxWidth: 980, overflowX: "auto" }}>
+        {/* Month labels */}
+        <div
+          style={{
+            display: "flex",
+            gap: 20,
+            marginBottom: 10,
+            paddingLeft: 30,
+            fontWeight: 500,
+            fontSize: 11,
+            letterSpacing: "0.03em",
+            textTransform: "uppercase",
+            color: "#a3a199",
+          }}
+        >
+          {MONTHS.map((m) => (
+            <div key={m} style={{ width: 60 }}>
+              {m}
+            </div>
+          ))}
+        </div>
+
+        {/* Grid */}
+        <div style={{ display: "flex", gap: "var(--cg-gap)" }}>
+          {/* Day labels */}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "var(--cg-gap)",
+              justifyContent: "space-between",
+              padding: "2px 0",
+              fontWeight: 500,
+              fontSize: 11,
+              color: "#a3a199",
+              width: 24,
+            }}
+          >
+            <div>Mon</div>
+            <div>Wed</div>
+            <div>Fri</div>
+          </div>
+
+          {/* Week columns */}
+          {weeks.map((week, w) => (
+            <div key={w} style={{ display: "flex", flexDirection: "column", gap: "var(--cg-gap)" }}>
+              {week.map((day, d) => (
+                <div
+                  key={d}
+                  style={{
+                    width: "var(--cg-cell)",
+                    height: "var(--cg-cell)",
+                    borderRadius: 3,
+                    background: day.color,
+                  }}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Legend */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 8,
+          marginTop: 24,
+          fontWeight: 500,
+          fontSize: 12,
+          color: "#a3a199",
+        }}
+      >
+        <span>Less</span>
+        {COLORS.map((c, i) => (
+          <div key={i} style={{ width: 12, height: 12, borderRadius: 3, background: c }} />
+        ))}
+        <span>More</span>
+      </div>
+    </section>
+  );
+}

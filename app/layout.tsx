@@ -1,7 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 
 import "./globals.css";
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+  axes: ["opsz"],
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -9,13 +16,11 @@ const inter = Inter({
   display: "swap",
 });
 
-// JetBrains Mono: designed for code display, excellent x-height, supports
-// ligatures — a precise, legible choice for the mono label and cursor elements.
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  variable: "--font-jetbrains-mono",
   display: "swap",
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -24,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | Dylan Tombs",
   },
   description:
-    "CS & Maths student at the University of Bath. Building toward FAANG/Palantir. Systems, algorithms, and engineering at scale.",
+    "CS & Maths student at the University of Bath. Software engineer building distributed systems and AI tooling.",
   keywords: ["Dylan Tombs", "software engineer", "University of Bath", "CS", "mathematics"],
   authors: [{ name: "Dylan Tombs" }],
   creator: "Dylan Tombs",
@@ -38,29 +43,28 @@ export const metadata: Metadata = {
     siteName: "Dylan Tombs",
     title: "Dylan Tombs",
     description:
-      "CS & Maths student at the University of Bath. Building toward FAANG/Palantir. Systems, algorithms, and engineering at scale.",
+      "CS & Maths student at the University of Bath. Software engineer building distributed systems and AI tooling.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Dylan Tombs",
     description:
-      "CS & Maths student at the University of Bath. Building toward FAANG/Palantir. Systems, algorithms, and engineering at scale.",
+      "CS & Maths student at the University of Bath. Software engineer building distributed systems and AI tooling.",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080B0F",
-  colorScheme: "dark",
+  themeColor: "#faf9f5",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
+      <body>
+        <div style={{ overflowX: "hidden" }}>{children}</div>
+      </body>
     </html>
   );
 }

@@ -3,18 +3,9 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --font-inter: "Inter", system-ui, sans-serif;
-    --font-geist-mono: "Geist Mono", "Menlo", monospace;
-  }
-
-  * {
-    @apply border-border-dim;
-  }
-
   html {
     @apply scroll-smooth;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-optical-sizing: auto;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -22,44 +13,93 @@
 
   body {
     @apply bg-bg-base font-sans text-text-primary;
+    margin: 0;
+    overflow-x: clip;
   }
 
-  /* Prevent the desktop layout from squishing on narrow browser windows.
-     Only applies to mouse/hover devices — phones are unaffected. */
+  a {
+    color: #141413;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: #6b6a64;
+  }
+
+  ::selection {
+    background: #141413;
+    color: #faf9f5;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-text-primary ring-offset-2 ring-offset-bg-base;
+  }
+
+  /* Prevent desktop layout from squishing on narrow browser windows */
   @media (hover: hover) and (pointer: fine) {
     body {
       min-width: 960px;
     }
   }
-
-  ::selection {
-    @apply bg-accent text-text-inverse;
-  }
-
-  :focus-visible {
-    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg-base;
-  }
 }
 
 @layer utilities {
-  .grid-overlay {
-    background-image: theme("backgroundImage.grid-dim");
-    background-size: theme("backgroundSize.grid");
+  .tree-link {
+    color: #a3a199;
   }
-
-  .text-gradient-accent {
-    @apply bg-gradient-to-r from-accent to-accent/60 bg-clip-text text-transparent;
-  }
-
-  .border-glow {
-    @apply border border-border-bright shadow-accent-glow;
+  .tree-link:hover {
+    color: #141413;
   }
 }
 
+/* ── Responsive tokens ── */
+:root {
+  --r-gutter: 64px;
+  --font-hero: 88px;
+  --font-we-hl: 76px;
+  --font-proj-hl: 96px;
+  --font-section-hl: 56px;
+  --cg-cell: 12px;
+  --cg-gap: 6px;
+  --we-wave-bottom: 96px;
+  --whale-size: 80px;
+  --whale-top: -18px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --r-gutter: 20px;
+    --font-hero: 50px;
+    --font-we-hl: 46px;
+    --font-proj-hl: 54px;
+    --font-section-hl: 38px;
+    --cg-cell: 8px;
+    --cg-gap: 3px;
+    --we-wave-bottom: 64px;
+    --whale-size: 52px;
+    --whale-top: -12px;
+  }
+
+  /* Hide WorkExperience floating pill tags and whale/wave on mobile */
+  .we-float-tag { display: none; }
+  .we-whale-wave { display: none; }
+
+  /* Branch graph labels scale with the SVG */
+  .bg-tag { font-size: 8px !important; padding: 3px 6px !important; border-radius: 3px !important; }
+
+  /* Hero file tree: allow horizontal scroll rather than breaking layout */
+  .hero-tree pre { overflow-x: auto; }
+
+  /* Footer nav columns: wrap and reduce gap */
+  .footer-nav { gap: 32px !important; flex-wrap: wrap !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-blink,
-  .animate-ping {
-    animation: none;
-    opacity: 1;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
