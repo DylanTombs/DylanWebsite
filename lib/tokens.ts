@@ -1,101 +1,90 @@
-// Design tokens — single source of truth.
-// All values here are consumed by tailwind.config.ts and referenced directly in components.
-// Never hardcode colors, fonts, or spacing outside this file.
+// Design tokens — single source of truth for the redesigned site.
+// Palette: warm ivory editorial, Anthropic-inspired.
 
 export const colors = {
-  // Surface layers — dark-first, additive luminance
   bg: {
-    base: "#080B0F", // deepest background (body, page fill)
-    surface: "#0D1117", // card / panel surfaces
-    elevated: "#151C25", // elevated modal / overlay surfaces
-    subtle: "#1C2430", // hover state, subtle separators
+    base: "#faf9f5",
+    surface: "#f3f1eb",
+    elevated: "#edeae0",
+    subtle: "#e4e1d6",
   },
-
-  // Borders — fine-line precision aesthetic
   border: {
-    dim: "#1F2B3A", // default structural borders
-    default: "#263445", // active element outlines
-    bright: "#3A4F66", // focused / selected states
+    dim: "rgba(20,20,19,0.08)",
+    default: "rgba(20,20,19,0.12)",
+    bright: "rgba(20,20,19,0.25)",
   },
-
-  // Accent — single high-signal color (electric cyan, engineering-terminal feel)
-  accent: {
-    DEFAULT: "#00C8FF", // primary call-to-action, highlights
-    dim: "#007A9E", // muted accent (secondary badges, inactive tabs)
-    glow: "rgba(0,200,255,0.12)", // glow/spread for box-shadow
-  },
-
-  // Warm amber — secondary accent for skills / data viz
-  amber: {
-    DEFAULT: "#F5A623",
-    dim: "#8A5C0D",
-    glow: "rgba(245,166,35,0.10)",
-  },
-
-  // Text scale
   text: {
-    primary: "#E8EDF2", // body copy, headings
-    secondary: "#8A9BB0", // captions, meta
-    tertiary: "#4A5E72", // placeholders, disabled
-    inverse: "#080B0F", // text on light/accent backgrounds
+    primary: "#141413",
+    secondary: "#57564f",
+    muted: "#83817a",
+    faint: "#a3a199",
+    tags: "#33322e",
+    hover: "#6b6a64",
+    inverse: "#faf9f5",
   },
-
-  // Semantic states
+  pill: {
+    bg: "#ffffff",
+    border: "rgba(20,20,19,0.10)",
+  },
+  branch: {
+    master: "#d99a86",
+    dev: "#8fb3c9",
+    feat: "#9dbf8f",
+  },
   status: {
-    success: "#2EA44F",
-    warning: "#F5A623",
-    error: "#CF2223",
-    info: "#00C8FF",
+    success: "#2d6a4f",
+    warning: "#b5651d",
+    error: "#9b2226",
+    info: "#1d4e89",
   },
 } as const;
 
 export const fonts = {
+  serif: ["var(--font-fraunces)", "Georgia", "serif"],
   sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-  mono: ["var(--font-geist-mono)", "Menlo", "Monaco", "Consolas", "monospace"],
+  mono: ["var(--font-jetbrains-mono)", "Menlo", "Monaco", "monospace"],
 } as const;
 
 export const spacing = {
-  // Page-level rhythm (multiples of 8px baseline)
-  section: "96px", // vertical gap between major sections
-  container: "1280px", // max content width
-  gutter: "24px", // horizontal page padding (mobile)
-  gutterLg: "48px", // horizontal page padding (desktop)
+  section: "120px",
+  container: "1120px",
+  gutter: "24px",
+  gutterLg: "64px",
 } as const;
 
 export const typography = {
-  // Modular scale (base 16px, ratio 1.25)
-  xs: "0.75rem", // 12px — timestamps, metadata
-  sm: "0.875rem", // 14px — captions, labels
-  base: "1rem", // 16px — body
-  lg: "1.125rem", // 18px — lead paragraphs
-  xl: "1.25rem", // 20px
-  "2xl": "1.5rem", // 24px — card headings
-  "3xl": "1.875rem", // 30px
-  "4xl": "2.25rem", // 36px — section headings
-  "5xl": "3rem", // 48px — hero sub
-  "6xl": "3.75rem", // 60px — hero headline
+  xs: "0.75rem",
+  sm: "0.875rem",
+  base: "1rem",
+  lg: "1.125rem",
+  xl: "1.25rem",
+  "2xl": "1.5rem",
+  "3xl": "1.875rem",
+  "4xl": "2.25rem",
+  "5xl": "3rem",
+  "6xl": "3.75rem",
+  "7xl": "4.5rem",
+  "8xl": "5.5rem",
 } as const;
 
 export const radius = {
-  sm: "4px",
-  DEFAULT: "6px",
-  md: "8px",
-  lg: "12px",
-  xl: "16px",
+  sm: "2px",
+  DEFAULT: "4px",
+  md: "6px",
+  lg: "10px",
+  xl: "14px",
+  "2xl": "20px",
   full: "9999px",
 } as const;
 
 export const shadows = {
-  // Glow variants for accent elements
-  accentGlow: `0 0 0 1px ${colors.accent.DEFAULT}, 0 0 20px ${colors.accent.glow}`,
-  amberGlow: `0 0 0 1px ${colors.amber.DEFAULT}, 0 0 20px ${colors.amber.glow}`,
-  // Layered depth for cards/panels
-  card: `0 1px 3px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.3)`,
-  elevated: `0 4px 16px rgba(0,0,0,0.5), 0 16px 48px rgba(0,0,0,0.4)`,
+  card: "0 1px 3px rgba(20,20,19,0.06), 0 4px 16px rgba(20,20,19,0.04)",
+  elevated: "0 8px 32px rgba(20,20,19,0.12), 0 2px 8px rgba(20,20,19,0.06)",
+  pill: "0 6px 14px -8px rgba(20,20,19,0.12)",
+  window: "0 30px 60px -24px rgba(20,20,19,0.28)",
 } as const;
 
 export const motion = {
-  // Framer Motion default transitions
   spring: { type: "spring", stiffness: 300, damping: 28 },
   easeOut: { duration: 0.3, ease: [0.16, 1, 0.3, 1] },
   stagger: 0.07,
