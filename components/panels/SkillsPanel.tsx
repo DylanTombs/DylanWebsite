@@ -7,7 +7,7 @@ export function SkillsPanel({ groups }: SkillsContent) {
     <div className="space-y-4 pb-1">
       {groups.map((group) => (
         <div key={group.label}>
-          <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-text-tertiary">
+          <p className="text-text-tertiary mb-2 font-mono text-[10px] uppercase tracking-[0.16em]">
             {group.label}
           </p>
           <div className="flex flex-wrap gap-2">

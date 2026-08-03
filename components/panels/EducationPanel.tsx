@@ -9,10 +9,10 @@ export function EducationPanel({ entries }: EducationContent) {
         <div key={entry.institution} className="py-4 first:pt-0 last:pb-1">
           <div className="mb-1 flex items-baseline justify-between gap-4">
             <span className="text-sm font-medium text-text-primary">{entry.institution}</span>
-            <span className="shrink-0 font-mono text-[10px] text-text-tertiary">{entry.dates}</span>
+            <span className="text-text-tertiary shrink-0 font-mono text-[10px]">{entry.dates}</span>
           </div>
           <p className="mb-1 text-xs text-text-secondary">{entry.qualification}</p>
-          {entry.grade && <p className="font-mono text-[10px] text-text-tertiary">{entry.grade}</p>}
+          {entry.grade && <p className="text-text-tertiary font-mono text-[10px]">{entry.grade}</p>}
         </div>
       ))}
     </div>

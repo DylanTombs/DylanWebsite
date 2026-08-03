@@ -35,7 +35,7 @@ export function ProjectsPanel({ entries }: ProjectsContent) {
                 rel="noopener noreferrer"
                 aria-label={`GitHub — ${project.name}`}
                 onClick={(e) => e.stopPropagation()}
-                className="text-text-tertiary transition-colors duration-150 hover:text-accent"
+                className="text-text-tertiary hover:text-accent transition-colors duration-150"
               >
                 <ExternalIcon />
               </a>
@@ -47,7 +47,7 @@ export function ProjectsPanel({ entries }: ProjectsContent) {
             {project.stack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-sm border border-white/10 px-1.5 py-0.5 font-mono text-[10px] text-text-tertiary"
+                className="text-text-tertiary rounded-sm border border-white/10 px-1.5 py-0.5 font-mono text-[10px]"
               >
                 {tech}
               </span>
@@ -58,7 +58,7 @@ export function ProjectsPanel({ entries }: ProjectsContent) {
           <ul className="space-y-1.5">
             {project.bullets.map((bullet, i) => (
               <li key={i} className="flex gap-2 text-xs leading-relaxed text-text-secondary">
-                <span className="mt-[5px] h-1 w-1 shrink-0 rounded-full bg-text-tertiary" />
+                <span className="bg-text-tertiary mt-[5px] h-1 w-1 shrink-0 rounded-full" />
                 {bullet}
               </li>
             ))}

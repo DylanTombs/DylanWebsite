@@ -64,10 +64,10 @@ function CopyRow({ icon, label, value, href }: RowProps) {
   return (
     <div className="flex items-center gap-4 border-b border-white/[0.06] py-3.5 last:border-0">
       {/* Icon */}
-      <span className="w-4 shrink-0 text-text-tertiary">{icon}</span>
+      <span className="text-text-tertiary w-4 shrink-0">{icon}</span>
 
       {/* Label */}
-      <span className="w-16 shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-text-tertiary">
+      <span className="text-text-tertiary w-16 shrink-0 font-mono text-[10px] uppercase tracking-[0.16em]">
         {label}
       </span>
 
@@ -75,7 +75,7 @@ function CopyRow({ icon, label, value, href }: RowProps) {
       <button
         type="button"
         onClick={handleCopy}
-        className="min-w-0 flex-1 truncate text-left text-sm text-text-secondary transition-colors duration-150 hover:text-text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-transparent"
+        className="focus-visible:ring-accent min-w-0 flex-1 truncate text-left text-sm text-text-secondary transition-colors duration-150 hover:text-text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-1 focus-visible:ring-offset-transparent"
         title={`Copy ${label.toLowerCase()}`}
       >
         {copied ? <span className="font-mono text-xs text-status-success">Copied ✓</span> : value}
@@ -89,7 +89,7 @@ function CopyRow({ icon, label, value, href }: RowProps) {
           rel="noopener noreferrer"
           aria-label={`Open ${label}`}
           onClick={(e) => e.stopPropagation()}
-          className="shrink-0 text-text-tertiary transition-colors duration-150 hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+          className="text-text-tertiary hover:text-accent focus-visible:ring-accent shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1"
         >
           <svg
             width="11"
