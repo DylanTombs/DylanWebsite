@@ -81,17 +81,30 @@
   }
 
   /* Hide WorkExperience floating pill tags and whale/wave on mobile */
-  .we-float-tag { display: none; }
-  .we-whale-wave { display: none; }
+  .we-float-tag {
+    display: none;
+  }
+  .we-whale-wave {
+    display: none;
+  }
 
   /* Branch graph labels scale with the SVG */
-  .bg-tag { font-size: 8px !important; padding: 3px 6px !important; border-radius: 3px !important; }
+  .bg-tag {
+    font-size: 8px !important;
+    padding: 3px 6px !important;
+    border-radius: 3px !important;
+  }
 
   /* Hero file tree: allow horizontal scroll rather than breaking layout */
-  .hero-tree pre { overflow-x: auto; }
+  .hero-tree pre {
+    overflow-x: auto;
+  }
 
   /* Footer nav columns: wrap and reduce gap */
-  .footer-nav { gap: 32px !important; flex-wrap: wrap !important; }
+  .footer-nav {
+    gap: 32px !important;
+    flex-wrap: wrap !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

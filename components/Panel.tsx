@@ -90,7 +90,7 @@ export function Panel({ onClose, title, children }: PanelProps) {
           type="button"
           onClick={onClose}
           aria-label="Close panel"
-          className="flex h-7 w-7 items-center justify-center rounded-sm text-text-tertiary transition-colors duration-150 hover:text-text-primary"
+          className="text-text-tertiary flex h-7 w-7 items-center justify-center rounded-sm transition-colors duration-150 hover:text-text-primary"
         >
           <svg
             width="12"

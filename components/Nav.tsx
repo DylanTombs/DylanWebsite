@@ -140,7 +140,7 @@ export function Nav() {
             href="#hero"
             onClick={closeMenu}
             aria-label="Home"
-            className="font-mono text-sm font-bold tracking-[0.18em] text-text-primary transition-colors duration-150 hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-base"
+            className="focus-visible:ring-accent font-mono text-sm font-bold tracking-[0.18em] text-text-primary transition-colors duration-150 hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-base"
           >
             <span className="text-accent">D</span>T
           </a>
@@ -155,7 +155,7 @@ export function Nav() {
                   href={link.href}
                   className={cn(
                     "relative rounded-sm px-3 py-1.5 text-sm transition-colors duration-150",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-base",
+                    "focus-visible:ring-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-base",
                     isActive ? "text-text-primary" : "text-text-secondary hover:text-text-primary",
                   )}
                 >
@@ -171,7 +171,7 @@ export function Nav() {
                     {isActive && (
                       <motion.span
                         layoutId="nav-indicator"
-                        className="absolute inset-x-3 bottom-0.5 h-px rounded-full bg-accent"
+                        className="bg-accent absolute inset-x-3 bottom-0.5 h-px rounded-full"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
@@ -191,7 +191,7 @@ export function Nav() {
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            className="relative z-50 flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm text-text-primary transition-colors duration-150 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden"
+            className="hover:text-accent focus-visible:ring-accent relative z-50 flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm text-text-primary transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 md:hidden"
           >
             <HamburgerIcon open={menuOpen} />
           </button>
@@ -246,8 +246,8 @@ export function Nav() {
                   }}
                   className={cn(
                     "px-8 py-3 text-2xl font-medium tracking-tight transition-colors duration-150",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-bg-base",
-                    active === link.id ? "text-accent" : "text-text-primary hover:text-accent",
+                    "focus-visible:ring-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:ring-offset-bg-base",
+                    active === link.id ? "text-accent" : "hover:text-accent text-text-primary",
                   )}
                 >
                   {link.label}
@@ -266,7 +266,7 @@ export function Nav() {
                 href={meta.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-[11px] uppercase tracking-[0.2em] text-text-tertiary transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="text-text-tertiary focus-visible:ring-accent font-mono text-[11px] uppercase tracking-[0.2em] transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2"
               >
                 GitHub
               </a>
@@ -275,7 +275,7 @@ export function Nav() {
                 href={meta.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-[11px] uppercase tracking-[0.2em] text-text-tertiary transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="text-text-tertiary focus-visible:ring-accent font-mono text-[11px] uppercase tracking-[0.2em] transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2"
               >
                 LinkedIn
               </a>
