@@ -76,7 +76,13 @@ export function HeroSection() {
             }}
           >
             {LINKS.map(({ label, href }) => (
-              <Link key={label} href={href} target="_blank" rel="noopener noreferrer" style={{ color: "#a3a199" }}>
+              <Link
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: "#a3a199" }}
+              >
                 {label}
               </Link>
             ))}

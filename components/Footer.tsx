@@ -14,7 +14,6 @@ const CONNECT_LINKS = [
   { label: "Email", href: `mailto:${meta.email}` },
 ];
 
-
 const colStyle: React.CSSProperties = {
   display: "flex",
   flexDirection: "column",
@@ -84,7 +83,13 @@ export function Footer() {
             <div style={colStyle}>
               <div style={colHeadStyle}>Connect</div>
               {CONNECT_LINKS.map(({ label, href }) => (
-                <Link key={label} href={href} target="_blank" rel="noopener noreferrer" style={linkStyle}>
+                <Link
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={linkStyle}
+                >
                   {label}
                 </Link>
               ))}
