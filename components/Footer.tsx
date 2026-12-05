@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CONNECT_LINKS, NAV_LINKS } from "@/data/site";
+import { colors, fontStack } from "@/lib/tokens";
 
 const colStyle: React.CSSProperties = {
   display: "flex",
@@ -9,7 +10,7 @@ const colStyle: React.CSSProperties = {
 
 const colHeadStyle: React.CSSProperties = {
   fontWeight: 500,
-  color: "#57564f",
+  color: colors.text.secondary,
   textTransform: "uppercase",
   fontSize: 11,
   letterSpacing: "0.04em",
@@ -21,11 +22,11 @@ export function Footer() {
     <footer
       style={{
         width: "100%",
-        background: "#faf9f5",
+        background: colors.bg.base,
         borderTop: "1px solid rgba(20,20,19,0.08)",
         boxSizing: "border-box",
         padding: "56px var(--r-gutter) 32px",
-        fontFamily: "var(--font-inter), system-ui, sans-serif",
+        fontFamily: fontStack.sans,
       }}
     >
       <div style={{ maxWidth: 1120, margin: "0 auto" }}>
@@ -41,17 +42,17 @@ export function Footer() {
           <div style={{ maxWidth: 320 }}>
             <div
               style={{
-                fontFamily: "var(--font-fraunces), Georgia, serif",
+                fontFamily: fontStack.serif,
                 fontWeight: 500,
                 fontSize: 20,
                 letterSpacing: "-0.01em",
-                color: "#141413",
+                color: colors.text.primary,
                 marginBottom: 10,
               }}
             >
               Dylan Tombs.
             </div>
-            <p style={{ fontSize: 13, lineHeight: 1.5, color: "#83817a", margin: 0 }}>
+            <p style={{ fontSize: 13, lineHeight: 1.5, color: colors.text.muted, margin: 0 }}>
               Software Engineer · CS &amp; Mathematics, University of Bath.
             </p>
           </div>
@@ -87,7 +88,7 @@ export function Footer() {
             borderTop: "1px solid rgba(20,20,19,0.08)",
             paddingTop: 20,
             fontSize: 12,
-            color: "#a3a199",
+            color: colors.text.faint,
           }}
         >
           &copy; 2026 Dylan Tombs. All rights reserved.

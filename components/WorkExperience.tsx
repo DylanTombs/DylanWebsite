@@ -1,16 +1,14 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { StatList, type Stat } from "./StatList";
+import { colors, fontStack } from "@/lib/tokens";
 
-interface Stat {
-  value: string;
-  label: string;
-}
 interface Slide {
   headline: string;
   role: string;
   description: string;
-  stats: Stat[];
+  stats: readonly Stat[];
   tools: string[];
 }
 
@@ -121,9 +119,9 @@ export function WorkExperience() {
         position: "relative",
         width: "100%",
         minHeight: 620,
-        background: "#faf9f5",
+        background: colors.bg.base,
         overflow: "hidden",
-        fontFamily: "var(--font-inter), system-ui, sans-serif",
+        fontFamily: fontStack.sans,
         display: "flex",
         alignItems: "center",
         padding: "24px 0",
@@ -191,13 +189,13 @@ export function WorkExperience() {
                     style={{
                       position: "absolute",
                       ...TAG_POSITIONS[ti % TAG_POSITIONS.length],
-                      background: "#ffffff",
+                      background: colors.pill.bg,
                       border: "1px solid rgba(20,20,19,0.1)",
                       borderRadius: 100,
                       padding: "9px 18px",
                       fontWeight: 500,
                       fontSize: 13,
-                      color: "#57564f",
+                      color: colors.text.secondary,
                       boxShadow: "0 8px 20px -10px rgba(20,20,19,0.12)",
                       whiteSpace: "nowrap",
                       zIndex: 1,
@@ -209,12 +207,12 @@ export function WorkExperience() {
 
                 <h2
                   style={{
-                    fontFamily: "var(--font-fraunces), Georgia, serif",
+                    fontFamily: fontStack.serif,
                     fontWeight: 500,
                     fontSize: "var(--font-we-hl)",
                     lineHeight: 1.03,
                     letterSpacing: "-0.01em",
-                    color: "#141413",
+                    color: colors.text.primary,
                     margin: "0 0 10px",
                   }}
                 >
@@ -226,7 +224,7 @@ export function WorkExperience() {
                     fontWeight: 500,
                     fontSize: 14,
                     letterSpacing: "0.02em",
-                    color: "#a3a199",
+                    color: colors.text.faint,
                     margin: "0 0 22px",
                   }}
                 >
@@ -238,7 +236,7 @@ export function WorkExperience() {
                     fontWeight: 400,
                     fontSize: 17,
                     lineHeight: 1.55,
-                    color: "#83817a",
+                    color: colors.text.muted,
                     maxWidth: 480,
                     margin: "0 0 32px",
                   }}
@@ -246,44 +244,7 @@ export function WorkExperience() {
                   {s.description}
                 </p>
 
-                <div
-                  style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 56 }}
-                >
-                  {s.stats.map((stat) => (
-                    <div
-                      key={stat.label}
-                      style={{
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        gap: 10,
-                      }}
-                    >
-                      <div
-                        style={{
-                          fontFamily: "var(--font-jetbrains-mono), monospace",
-                          fontWeight: 500,
-                          fontSize: 30,
-                          color: "#141413",
-                          letterSpacing: "-0.02em",
-                        }}
-                      >
-                        {stat.value}
-                      </div>
-                      <div
-                        style={{
-                          fontWeight: 500,
-                          fontSize: 12,
-                          letterSpacing: "0.04em",
-                          textTransform: "uppercase",
-                          color: "#a3a199",
-                        }}
-                      >
-                        {stat.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <StatList stats={s.stats} align="center" valueSize={30} />
               </div>
             </div>
           ))}
@@ -353,8 +314,8 @@ export function WorkExperience() {
             height: 44,
             borderRadius: "50%",
             border: "1px solid rgba(20,20,19,0.15)",
-            background: "#ffffff",
-            color: "#141413",
+            background: colors.pill.bg,
+            color: colors.text.primary,
             fontSize: 18,
             cursor: "pointer",
             display: "flex",
@@ -380,8 +341,8 @@ export function WorkExperience() {
             height: 44,
             borderRadius: "50%",
             border: "1px solid rgba(20,20,19,0.15)",
-            background: "#ffffff",
-            color: "#141413",
+            background: colors.pill.bg,
+            color: colors.text.primary,
             fontSize: 18,
             cursor: "pointer",
             display: "flex",
@@ -413,7 +374,7 @@ export function WorkExperience() {
               width: 7,
               height: 7,
               borderRadius: "50%",
-              background: i === index ? "#141413" : "rgba(20,20,19,0.2)",
+              background: i === index ? colors.text.primary : "rgba(20,20,19,0.2)",
               cursor: "pointer",
               border: "none",
               padding: 0,

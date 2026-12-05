@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { colors, fontStack } from "@/lib/tokens";
 
 const COLORS = ["rgba(20,20,19,0.06)", "#9be9a8", "#40c463", "#30a14e", "#216e39"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -35,8 +36,8 @@ export function ContributionGraph() {
     <section
       style={{
         width: "100%",
-        background: "#faf9f5",
-        fontFamily: "var(--font-inter), system-ui, sans-serif",
+        background: colors.bg.base,
+        fontFamily: fontStack.sans,
         boxSizing: "border-box",
         padding: "60px var(--r-gutter)",
         display: "flex",
@@ -46,11 +47,11 @@ export function ContributionGraph() {
     >
       <h2
         style={{
-          fontFamily: "var(--font-fraunces), Georgia, serif",
+          fontFamily: fontStack.serif,
           fontWeight: 500,
           fontSize: 32,
           letterSpacing: "-0.01em",
-          color: "#141413",
+          color: colors.text.primary,
           margin: "0 0 40px",
           textAlign: "center",
         }}
@@ -69,7 +70,7 @@ export function ContributionGraph() {
             fontSize: 11,
             letterSpacing: "0.03em",
             textTransform: "uppercase",
-            color: "#a3a199",
+            color: colors.text.faint,
           }}
         >
           {MONTHS.map((m, i) => (
@@ -97,7 +98,7 @@ export function ContributionGraph() {
               padding: "2px 0",
               fontWeight: 500,
               fontSize: 11,
-              color: "#a3a199",
+              color: colors.text.faint,
               width: DAY_LABEL_WIDTH,
               flex: "none",
             }}
@@ -135,7 +136,7 @@ export function ContributionGraph() {
           marginTop: 24,
           fontWeight: 500,
           fontSize: 12,
-          color: "#a3a199",
+          color: colors.text.faint,
         }}
       >
         <span>Less</span>

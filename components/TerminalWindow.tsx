@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { fontStack } from "@/lib/tokens";
 
 const RAW_LINES = [
   { stream: "stdout", text: "Building event-driven core..." },
@@ -94,7 +95,7 @@ export function TerminalWindow({ monoStyle = false }: Props) {
       <div
         style={{
           padding: "4px 20px 18px",
-          fontFamily: "var(--font-jetbrains-mono), monospace",
+          fontFamily: fontStack.mono,
           fontSize: 17,
           lineHeight: 1.55,
         }}

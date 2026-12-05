@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import { CONNECT_LINKS } from "@/data/site";
+import { colors, fontStack } from "@/lib/tokens";
 
 const SKILL_ITEMS = [
   "Python",
@@ -49,8 +50,8 @@ export function Contact() {
       style={{
         width: "100%",
         minHeight: 0,
-        background: "#faf9f5",
-        fontFamily: "var(--font-inter), system-ui, sans-serif",
+        background: colors.bg.base,
+        fontFamily: fontStack.sans,
         display: "flex",
         alignItems: "center",
         boxSizing: "border-box",
@@ -92,7 +93,7 @@ export function Contact() {
               >
                 <stop offset="0%" stopColor="#000000" />
                 <stop offset="24%" stopColor="#000000" />
-                <stop offset="100%" stopColor="#ffffff" />
+                <stop offset="100%" stopColor={colors.pill.bg} />
               </radialGradient>
               <mask id="skills-mask">
                 <rect x="0" y="0" width="420" height="388" fill="url(#skills-grad)" />
@@ -120,11 +121,11 @@ export function Contact() {
               left: "50%",
               top: "50%",
               transform: "translate(-50%, -50%)",
-              fontFamily: "var(--font-fraunces), Georgia, serif",
+              fontFamily: fontStack.serif,
               fontWeight: 500,
               fontSize: 20,
               letterSpacing: "-0.01em",
-              color: "#141413",
+              color: colors.text.primary,
               whiteSpace: "nowrap",
               pointerEvents: "none",
             }}
@@ -144,8 +145,8 @@ export function Contact() {
                 fontWeight: 500,
                 fontSize: 13,
                 letterSpacing: "0.01em",
-                color: "#33322e",
-                background: "#ffffff",
+                color: colors.text.tags,
+                background: colors.pill.bg,
                 border: "1px solid rgba(20,20,19,0.1)",
                 borderRadius: 100,
                 padding: "8px 16px",
@@ -162,12 +163,12 @@ export function Contact() {
         <div style={{ flex: "none", maxWidth: 340, width: "100%" }}>
           <h2
             style={{
-              fontFamily: "var(--font-fraunces), Georgia, serif",
+              fontFamily: fontStack.serif,
               fontWeight: 500,
               fontSize: 56,
               lineHeight: 1.03,
               letterSpacing: "-0.01em",
-              color: "#141413",
+              color: colors.text.primary,
               margin: "0 0 20px",
             }}
           >
@@ -178,7 +179,7 @@ export function Contact() {
               fontWeight: 400,
               fontSize: 17,
               lineHeight: 1.5,
-              color: "#83817a",
+              color: colors.text.muted,
               margin: "0 0 36px",
             }}
           >
@@ -191,7 +192,7 @@ export function Contact() {
               fontWeight: 500,
               fontSize: 15,
               letterSpacing: "0.01em",
-              color: "#141413",
+              color: colors.text.primary,
             }}
           >
             {CONNECT_LINKS.map(({ label, href }) => (

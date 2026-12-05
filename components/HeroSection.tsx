@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CONNECT_LINKS } from "@/data/site";
 import { BranchGraph } from "./BranchGraph";
+import { colors, fontStack } from "@/lib/tokens";
 
 export function HeroSection() {
   return (
@@ -9,8 +10,8 @@ export function HeroSection() {
       style={{
         position: "relative",
         width: "100%",
-        background: "#faf9f5",
-        fontFamily: "var(--font-inter), system-ui, sans-serif",
+        background: colors.bg.base,
+        fontFamily: fontStack.sans,
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -37,12 +38,12 @@ export function HeroSection() {
         <div style={{ flex: "1 1 280px", maxWidth: 480, minWidth: 0 }}>
           <h1
             style={{
-              fontFamily: "var(--font-fraunces), Georgia, serif",
+              fontFamily: fontStack.serif,
               fontWeight: 500,
               fontSize: "var(--font-hero)",
               lineHeight: 1.02,
               letterSpacing: "-0.01em",
-              color: "#141413",
+              color: colors.text.primary,
               margin: "0 0 20px",
             }}
           >
@@ -53,7 +54,7 @@ export function HeroSection() {
               fontWeight: 400,
               fontSize: 18,
               lineHeight: 1.5,
-              color: "#83817a",
+              color: colors.text.muted,
               margin: "0 0 28px",
             }}
           >
@@ -66,7 +67,7 @@ export function HeroSection() {
               fontWeight: 500,
               fontSize: 13,
               letterSpacing: "0.02em",
-              color: "#a3a199",
+              color: colors.text.faint,
             }}
           >
             {CONNECT_LINKS.map(({ label, href }) => (
@@ -88,10 +89,10 @@ export function HeroSection() {
           <pre
             style={{
               margin: 0,
-              fontFamily: "var(--font-jetbrains-mono), monospace",
+              fontFamily: fontStack.mono,
               fontSize: 15,
               lineHeight: 1.85,
-              color: "#a3a199",
+              color: colors.text.faint,
               whiteSpace: "pre",
               background: "transparent",
             }}

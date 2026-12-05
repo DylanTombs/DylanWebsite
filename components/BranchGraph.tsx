@@ -1,5 +1,7 @@
 "use client";
 
+import { colors, fontStack } from "@/lib/tokens";
+
 export function BranchGraph() {
   return (
     <div
@@ -37,7 +39,7 @@ export function BranchGraph() {
             y1="30"
             x2="1400"
             y2="30"
-            stroke="#d99a86"
+            stroke={colors.branch.master}
             strokeWidth="5"
           />
           {[60, 220, 380, 540, 1060, 1220, 1380].map((cx, i) => (
@@ -48,7 +50,7 @@ export function BranchGraph() {
               cx={cx}
               cy="30"
               r="8"
-              fill="#d99a86"
+              fill={colors.branch.master}
             />
           ))}
 
@@ -56,7 +58,7 @@ export function BranchGraph() {
           <path
             className="bg-line-dev"
             d="M 220 30 C 250 30, 250 75, 280 75"
-            stroke="#8fb3c9"
+            stroke={colors.branch.dev}
             strokeWidth="5"
             fill="none"
           />
@@ -66,13 +68,13 @@ export function BranchGraph() {
             y1="75"
             x2="960"
             y2="75"
-            stroke="#8fb3c9"
+            stroke={colors.branch.dev}
             strokeWidth="5"
           />
           <path
             className="bg-line-dev"
             d="M 960 75 C 1000 75, 1000 30, 1060 30"
-            stroke="#8fb3c9"
+            stroke={colors.branch.dev}
             strokeWidth="5"
             fill="none"
           />
@@ -84,7 +86,7 @@ export function BranchGraph() {
               cx={cx}
               cy="75"
               r="7"
-              fill="#8fb3c9"
+              fill={colors.branch.dev}
             />
           ))}
 
@@ -92,7 +94,7 @@ export function BranchGraph() {
           <path
             className="bg-line-feat"
             d="M 460 75 C 490 75, 490 118, 520 118"
-            stroke="#9dbf8f"
+            stroke={colors.branch.feat}
             strokeWidth="5"
             fill="none"
           />
@@ -102,13 +104,13 @@ export function BranchGraph() {
             y1="118"
             x2="660"
             y2="118"
-            stroke="#9dbf8f"
+            stroke={colors.branch.feat}
             strokeWidth="5"
           />
           <path
             className="bg-line-feat"
             d="M 660 118 C 700 118, 700 75, 740 75"
-            stroke="#9dbf8f"
+            stroke={colors.branch.feat}
             strokeWidth="5"
             fill="none"
           />
@@ -118,7 +120,7 @@ export function BranchGraph() {
             cx="590"
             cy="118"
             r="7"
-            fill="#9dbf8f"
+            fill={colors.branch.feat}
           />
         </svg>
 
@@ -131,14 +133,14 @@ export function BranchGraph() {
             transform: "translateX(-50%)",
             background: "#f3d9cf",
             animationDelay: "1.4s",
-            fontFamily: "var(--font-inter), system-ui, sans-serif",
+            fontFamily: fontStack.sans,
             fontWeight: 500,
             fontSize: 11,
             letterSpacing: "0.03em",
             padding: "5px 10px",
             borderRadius: 5,
             whiteSpace: "nowrap",
-            color: "#33322e",
+            color: colors.text.tags,
           }}
         >
           master
@@ -152,14 +154,14 @@ export function BranchGraph() {
             transform: "translateX(-50%)",
             background: "#dbe8ef",
             animationDelay: "1.55s",
-            fontFamily: "var(--font-inter), system-ui, sans-serif",
+            fontFamily: fontStack.sans,
             fontWeight: 500,
             fontSize: 11,
             letterSpacing: "0.03em",
             padding: "5px 10px",
             borderRadius: 5,
             whiteSpace: "nowrap",
-            color: "#33322e",
+            color: colors.text.tags,
           }}
         >
           development
@@ -173,14 +175,14 @@ export function BranchGraph() {
             transform: "translateX(-50%)",
             background: "#e2ecdc",
             animationDelay: "1.8s",
-            fontFamily: "var(--font-inter), system-ui, sans-serif",
+            fontFamily: fontStack.sans,
             fontWeight: 500,
             fontSize: 11,
             letterSpacing: "0.03em",
             padding: "5px 10px",
             borderRadius: 5,
             whiteSpace: "nowrap",
-            color: "#33322e",
+            color: colors.text.tags,
           }}
         >
           feature

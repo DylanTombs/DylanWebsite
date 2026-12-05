@@ -1,17 +1,8 @@
 import { ProjectShowcase } from "./ProjectShowcase";
 import { TerminalWindow } from "./TerminalWindow";
-
-const PILL: React.CSSProperties = {
-  fontFamily: "var(--font-inter), system-ui, sans-serif",
-  fontWeight: 500,
-  fontSize: 12,
-  letterSpacing: "0.02em",
-  color: "#57564f",
-  background: "#ffffff",
-  border: "1px solid rgba(20,20,19,0.1)",
-  borderRadius: 100,
-  padding: "7px 14px",
-};
+import { PillList } from "./Pill";
+import { StatList } from "./StatList";
+import { colors, fontStack } from "@/lib/tokens";
 
 const STAT_ITEMS = [
   { value: "70%", label: "Latency reduction" },
@@ -21,7 +12,7 @@ const STAT_ITEMS = [
 
 export function ProjectsSection() {
   return (
-    <div id="projects" style={{ width: "100%", background: "#faf9f5" }}>
+    <div id="projects" style={{ width: "100%", background: colors.bg.base }}>
       {/* Bath Hack */}
       <ProjectShowcase
         headline="Bath Hack."
@@ -82,12 +73,12 @@ export function ProjectsSection() {
             />
             <h2
               style={{
-                fontFamily: "var(--font-fraunces), Georgia, serif",
+                fontFamily: fontStack.serif,
                 fontWeight: 500,
                 fontSize: "var(--font-section-hl)",
                 lineHeight: 1.05,
                 letterSpacing: "-0.01em",
-                color: "#141413",
+                color: colors.text.primary,
                 margin: 0,
                 textAlign: "center",
               }}
@@ -110,11 +101,11 @@ export function ProjectsSection() {
             <div style={{ flex: "none", maxWidth: 420, minWidth: 0, width: "100%" }}>
               <p
                 style={{
-                  fontFamily: "var(--font-inter), system-ui, sans-serif",
+                  fontFamily: fontStack.sans,
                   fontWeight: 400,
                   fontSize: 18,
                   lineHeight: 1.55,
-                  color: "#83817a",
+                  color: colors.text.muted,
                   margin: "0 0 40px",
                 }}
               >
@@ -126,43 +117,9 @@ export function ProjectsSection() {
                 shipping, to avoid bloated or fragile code that AI does fail at.
               </p>
 
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 56, marginBottom: 32 }}>
-                {STAT_ITEMS.map((s) => (
-                  <div key={s.label} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                    <div
-                      style={{
-                        fontFamily: "var(--font-jetbrains-mono), monospace",
-                        fontWeight: 500,
-                        fontSize: 34,
-                        color: "#141413",
-                        letterSpacing: "-0.02em",
-                      }}
-                    >
-                      {s.value}
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: "var(--font-inter), system-ui, sans-serif",
-                        fontWeight: 500,
-                        fontSize: 12,
-                        letterSpacing: "0.04em",
-                        textTransform: "uppercase",
-                        color: "#a3a199",
-                      }}
-                    >
-                      {s.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <StatList stats={STAT_ITEMS} marginBottom={32} />
 
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-                {["Python", "C++", "Claude"].map((t) => (
-                  <div key={t} style={PILL}>
-                    {t}
-                  </div>
-                ))}
-              </div>
+              <PillList items={["Python", "C++", "Claude"]} />
             </div>
 
             {/* Right: terminal */}

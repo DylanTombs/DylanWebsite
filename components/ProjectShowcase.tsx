@@ -3,35 +3,21 @@
 import { useRef, useState, useCallback } from "react";
 import { SystemDesignDiagram } from "./SystemDesignDiagram";
 import { TerminalWindow } from "./TerminalWindow";
-
-interface Stat {
-  value: string;
-  label: string;
-}
+import { PillList } from "./Pill";
+import { StatList, type Stat } from "./StatList";
+import { colors, fontStack } from "@/lib/tokens";
 
 type Mode = "image" | "diagram" | "terminal";
 
 interface ProjectShowcaseProps {
   headline: string;
   description: string;
-  stats: Stat[];
+  stats: readonly Stat[];
   tools?: string[];
   mode?: Mode;
   flip?: boolean;
   images?: string[];
 }
-
-const PILL: React.CSSProperties = {
-  fontFamily: "var(--font-inter), system-ui, sans-serif",
-  fontWeight: 500,
-  fontSize: 12,
-  letterSpacing: "0.02em",
-  color: "#57564f",
-  background: "#ffffff",
-  border: "1px solid rgba(20,20,19,0.1)",
-  borderRadius: 100,
-  padding: "7px 14px",
-};
 
 export function ProjectShowcase({
   headline,
@@ -71,12 +57,12 @@ export function ProjectShowcase({
       style={{
         position: "relative",
         width: "100%",
-        background: "#faf9f5",
+        background: colors.bg.base,
         overflow: "hidden",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        fontFamily: "var(--font-inter), system-ui, sans-serif",
+        fontFamily: fontStack.sans,
         boxSizing: "border-box",
         padding: "60px 0",
       }}
@@ -117,12 +103,12 @@ export function ProjectShowcase({
         <div style={{ flex: "1 1 280px", maxWidth: textMaxWidth, minWidth: 0 }}>
           <h2
             style={{
-              fontFamily: "var(--font-fraunces), Georgia, serif",
+              fontFamily: fontStack.serif,
               fontWeight: 500,
               fontSize: "var(--font-proj-hl)",
               lineHeight: 1.02,
               letterSpacing: "-0.01em",
-              color: "#141413",
+              color: colors.text.primary,
               margin: "0 0 28px",
             }}
           >
@@ -134,51 +120,16 @@ export function ProjectShowcase({
               fontWeight: 400,
               fontSize: 18,
               lineHeight: 1.55,
-              color: "#83817a",
+              color: colors.text.muted,
               margin: "0 0 36px",
             }}
           >
             {description}
           </p>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 56, marginBottom: 32 }}>
-            {stats.map((stat) => (
-              <div key={stat.label} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                <div
-                  style={{
-                    fontFamily: "var(--font-jetbrains-mono), monospace",
-                    fontWeight: 500,
-                    fontSize: 34,
-                    color: "#141413",
-                    letterSpacing: "-0.02em",
-                  }}
-                >
-                  {stat.value}
-                </div>
-                <div
-                  style={{
-                    fontWeight: 500,
-                    fontSize: 12,
-                    letterSpacing: "0.04em",
-                    textTransform: "uppercase",
-                    color: "#a3a199",
-                  }}
-                >
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
+          <StatList stats={stats} marginBottom={32} />
 
-          {tools.length > 0 && (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-              {tools.map((t) => (
-                <div key={t} style={PILL}>
-                  {t}
-                </div>
-              ))}
-            </div>
-          )}
+          <PillList items={tools} />
         </div>
 
         {/* Right column */}
@@ -186,7 +137,7 @@ export function ProjectShowcase({
           <div style={{ flex: "none", width: "min(440px, 100%)" }}>
             <div
               style={{
-                background: "#ffffff",
+                background: colors.pill.bg,
                 border: "1px solid rgba(20,20,19,0.12)",
                 borderRadius: 14,
                 boxShadow: "0 30px 60px -24px rgba(20,20,19,0.28)",
@@ -211,7 +162,7 @@ export function ProjectShowcase({
                   position: "relative",
                   width: "100%",
                   aspectRatio: "440 / 290",
-                  background: "#f3f1eb",
+                  background: colors.bg.surface,
                   overflow: "hidden",
                 }}
               >
@@ -241,7 +192,7 @@ export function ProjectShowcase({
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      color: "#a3a199",
+                      color: colors.text.faint,
                       fontSize: 13,
                       fontWeight: 500,
                     }}
@@ -269,8 +220,8 @@ export function ProjectShowcase({
                   height: 32,
                   borderRadius: "50%",
                   border: "1px solid rgba(20,20,19,0.15)",
-                  background: "#ffffff",
-                  color: "#141413",
+                  background: colors.pill.bg,
+                  color: colors.text.primary,
                   fontSize: 14,
                   cursor: "pointer",
                   display: "flex",
@@ -291,7 +242,7 @@ export function ProjectShowcase({
                       width: 6,
                       height: 6,
                       borderRadius: "50%",
-                      background: i === photoIndex ? "#141413" : "rgba(20,20,19,0.2)",
+                      background: i === photoIndex ? colors.text.primary : "rgba(20,20,19,0.2)",
                       cursor: "pointer",
                       border: "none",
                       padding: 0,
@@ -306,8 +257,8 @@ export function ProjectShowcase({
                   height: 32,
                   borderRadius: "50%",
                   border: "1px solid rgba(20,20,19,0.15)",
-                  background: "#ffffff",
-                  color: "#141413",
+                  background: colors.pill.bg,
+                  color: colors.text.primary,
                   fontSize: 14,
                   cursor: "pointer",
                   display: "flex",
@@ -369,7 +320,7 @@ export function ProjectShowcase({
                 fontWeight: 500,
                 fontSize: 12,
                 letterSpacing: "0.02em",
-                color: "#a3a199",
+                color: colors.text.faint,
                 margin: "14px 0 0",
               }}
             >

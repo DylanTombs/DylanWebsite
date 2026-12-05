@@ -1,7 +1,9 @@
+import { colors, fontStack } from "@/lib/tokens";
+
 export function SystemDesignDiagram() {
   const cardStyle: React.CSSProperties = {
     position: "absolute",
-    background: "#ffffff",
+    background: colors.pill.bg,
     border: "1px solid rgba(20,20,19,0.12)",
     borderRadius: 10,
     boxShadow: "0 10px 24px -14px rgba(20,20,19,0.18)",
@@ -10,20 +12,20 @@ export function SystemDesignDiagram() {
     gap: 10,
     padding: "0 14px",
     boxSizing: "border-box",
-    fontFamily: "var(--font-inter), system-ui, sans-serif",
+    fontFamily: fontStack.sans,
     fontWeight: 500,
     fontSize: 12.5,
-    color: "#33322e",
+    color: colors.text.tags,
     lineHeight: 1.25,
     whiteSpace: "nowrap",
   };
 
   const labelStyle: React.CSSProperties = {
     position: "absolute",
-    fontFamily: "var(--font-inter), system-ui, sans-serif",
+    fontFamily: fontStack.sans,
     fontWeight: 500,
     fontSize: 11,
-    color: "#83817a",
+    color: colors.text.muted,
     whiteSpace: "nowrap",
   };
 
@@ -32,7 +34,7 @@ export function SystemDesignDiagram() {
     width: 20,
     height: 20,
     fill: "none",
-    stroke: "#141413",
+    stroke: colors.text.primary,
     strokeWidth: 1.5,
     style: { flexShrink: 0 },
   };
@@ -57,7 +59,7 @@ export function SystemDesignDiagram() {
             <polygon
               points="0,0 9,5 0,10 2.5,5"
               fill="none"
-              stroke="#141413"
+              stroke={colors.text.primary}
               strokeWidth="1"
               strokeLinejoin="round"
             />
@@ -65,77 +67,77 @@ export function SystemDesignDiagram() {
         </defs>
         <path
           d="M 170 55 Q 215 36 260 55"
-          stroke="#141413"
+          stroke={colors.text.primary}
           strokeWidth="1.4"
           fill="none"
           markerEnd="url(#sddc-arrow)"
         />
         <path
           d="M 410 55 Q 455 36 500 55"
-          stroke="#141413"
+          stroke={colors.text.primary}
           strokeWidth="1.4"
           fill="none"
           markerEnd="url(#sddc-arrow)"
         />
         <path
           d="M 650 55 Q 695 36 740 55"
-          stroke="#141413"
+          stroke={colors.text.primary}
           strokeWidth="1.4"
           fill="none"
           markerEnd="url(#sddc-arrow)"
         />
         <path
           d="M 740 85 Q 695 100 650 85"
-          stroke="#141413"
+          stroke={colors.text.primary}
           strokeWidth="1.4"
           fill="none"
           markerEnd="url(#sddc-arrow)"
         />
         <path
           d="M 500 85 Q 455 100 410 85"
-          stroke="#141413"
+          stroke={colors.text.primary}
           strokeWidth="1.4"
           fill="none"
           markerEnd="url(#sddc-arrow)"
         />
         <path
           d="M 260 85 Q 215 100 170 85"
-          stroke="#141413"
+          stroke={colors.text.primary}
           strokeWidth="1.4"
           fill="none"
           markerEnd="url(#sddc-arrow)"
         />
         <path
           d="M 545 96 Q 555 145 545 190"
-          stroke="#141413"
+          stroke={colors.text.primary}
           strokeWidth="1.4"
           fill="none"
           markerEnd="url(#sddc-arrow)"
         />
         <path
           d="M 170 375 Q 215 356 260 375"
-          stroke="#141413"
+          stroke={colors.text.primary}
           strokeWidth="1.4"
           fill="none"
           markerEnd="url(#sddc-arrow)"
         />
         <path
           d="M 410 375 Q 455 356 500 375"
-          stroke="#141413"
+          stroke={colors.text.primary}
           strokeWidth="1.4"
           fill="none"
           markerEnd="url(#sddc-arrow)"
         />
         <path
           d="M 545 416 Q 555 465 545 510"
-          stroke="#141413"
+          stroke={colors.text.primary}
           strokeWidth="1.4"
           fill="none"
           markerEnd="url(#sddc-arrow)"
         />
         <path
           d="M 575 360 C 575 300, 130 300, 100 360"
-          stroke="#141413"
+          stroke={colors.text.primary}
           strokeWidth="1.4"
           fill="none"
           markerEnd="url(#sddc-arrow)"
