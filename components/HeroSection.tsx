@@ -1,12 +1,6 @@
 import Link from "next/link";
-import { meta } from "@/data/cv";
+import { CONNECT_LINKS } from "@/data/site";
 import { BranchGraph } from "./BranchGraph";
-
-const LINKS = [
-  { label: "GitHub", href: meta.github },
-  { label: "LinkedIn", href: meta.linkedin },
-  { label: "Email", href: `mailto:${meta.email}` },
-];
 
 export function HeroSection() {
   return (
@@ -75,13 +69,13 @@ export function HeroSection() {
               color: "#a3a199",
             }}
           >
-            {LINKS.map(({ label, href }) => (
+            {CONNECT_LINKS.map(({ label, href }) => (
               <Link
                 key={label}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: "#a3a199" }}
+                className="link-faint"
               >
                 {label}
               </Link>
@@ -106,38 +100,38 @@ export function HeroSection() {
 ├── about.md
 ├── experience/
 │   ├── `}
-            <Link href="#work-experience" className="tree-link">
+            <Link href="#work-experience" className="link-faint">
               cognisses.ts
             </Link>
             {`
 │   └── `}
-            <Link href="#work-experience" className="tree-link">
+            <Link href="#work-experience" className="link-faint">
               deeplearnhs.ts
             </Link>
             {`
 ├── projects/
 │   ├── `}
-            <Link href="#projects" className="tree-link">
+            <Link href="#projects" className="link-faint">
               backtesting-engine.py
             </Link>
             {`
 │   ├── `}
-            <Link href="#projects" className="tree-link">
+            <Link href="#projects" className="link-faint">
               bath-hack.py
             </Link>
             {`
 │   └── `}
-            <Link href="#projects" className="tree-link">
+            <Link href="#projects" className="link-faint">
               url-shortener.java
             </Link>
             {`
 ├── `}
-            <Link href="#contact" className="tree-link">
+            <Link href="#skills" className="link-faint">
               skills.json
             </Link>
             {`
 └── `}
-            <Link href="#contact" className="tree-link">
+            <Link href="#contact" className="link-faint">
               contact.txt
             </Link>
           </pre>

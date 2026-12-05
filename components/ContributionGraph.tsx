@@ -5,6 +5,13 @@ import { useMemo } from "react";
 const COLORS = ["rgba(20,20,19,0.06)", "#9be9a8", "#40c463", "#30a14e", "#216e39"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
+const WEEKS = 52;
+const DAY_LABEL_WIDTH = 24;
+
+function monthStartWeek(month: number): number {
+  return Math.round((month * WEEKS) / MONTHS.length);
+}
+
 function seededLevel(seed: number): number {
   const x = Math.sin(seed * 12.9898) * 43758.5453;
   const frac = x - Math.floor(x);
@@ -17,7 +24,7 @@ function seededLevel(seed: number): number {
 
 export function ContributionGraph() {
   const weeks = useMemo(() => {
-    return Array.from({ length: 52 }, (_, w) =>
+    return Array.from({ length: WEEKS }, (_, w) =>
       Array.from({ length: 7 }, (_, d) => ({
         color: COLORS[seededLevel(w * 7 + d + 1)],
       })),
@@ -52,13 +59,12 @@ export function ContributionGraph() {
       </h2>
 
       <div style={{ width: "100%", maxWidth: 980, overflowX: "auto" }}>
-        {/* Month labels */}
+        {/* Month labels — placed on the week column each month starts in */}
         <div
           style={{
-            display: "flex",
-            gap: 20,
+            position: "relative",
+            height: 14,
             marginBottom: 10,
-            paddingLeft: 30,
             fontWeight: 500,
             fontSize: 11,
             letterSpacing: "0.03em",
@@ -66,8 +72,14 @@ export function ContributionGraph() {
             color: "#a3a199",
           }}
         >
-          {MONTHS.map((m) => (
-            <div key={m} style={{ width: 60 }}>
+          {MONTHS.map((m, i) => (
+            <div
+              key={m}
+              style={{
+                position: "absolute",
+                left: `calc(${DAY_LABEL_WIDTH}px + var(--cg-gap) + ${monthStartWeek(i)} * (var(--cg-cell) + var(--cg-gap)))`,
+              }}
+            >
               {m}
             </div>
           ))}
@@ -86,7 +98,8 @@ export function ContributionGraph() {
               fontWeight: 500,
               fontSize: 11,
               color: "#a3a199",
-              width: 24,
+              width: DAY_LABEL_WIDTH,
+              flex: "none",
             }}
           >
             <div>Mon</div>

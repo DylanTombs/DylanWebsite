@@ -71,9 +71,15 @@ function buildWavePath(xs: number[], ys: number[]): string {
 
 const wavePath = buildWavePath(WAVE_XS, WAVE_YS);
 
+function isTypingTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  return target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName);
+}
+
 export function WorkExperience() {
   const [index, setIndex] = useState(0);
-  const slideRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const inViewRef = useRef(false);
 
   const slide = SLIDES[index];
   const hasPrev = index > 0;
@@ -83,8 +89,23 @@ export function WorkExperience() {
   const trackWidth = `${SLIDES.length * 100}%`;
   const trackTransform = `translateX(-${index * (100 / SLIDES.length)}%)`;
 
+  // Track whether the section is on screen so arrow keys only work here.
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
+      if (!inViewRef.current || isTypingTarget(e.target)) return;
       if (e.key === "ArrowLeft" && hasPrev) setIndex((i) => i - 1);
       if (e.key === "ArrowRight" && hasNext) setIndex((i) => i + 1);
     };
@@ -94,6 +115,7 @@ export function WorkExperience() {
 
   return (
     <section
+      ref={sectionRef}
       id="work-experience"
       style={{
         position: "relative",
@@ -130,7 +152,6 @@ export function WorkExperience() {
       {/* Slide track */}
       <div style={{ width: "100%", overflow: "hidden" }}>
         <div
-          ref={slideRef}
           style={{
             display: "flex",
             width: trackWidth,

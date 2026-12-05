@@ -1,13 +1,6 @@
-"use client";
-
 import Link from "next/link";
-
-const NAV = [
-  { label: "Work", href: "#work-experience" },
-  { label: "Skills", href: "#contact" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
-];
+import { NAV_LINKS } from "@/data/site";
+import { colors, fontStack } from "@/lib/tokens";
 
 export function Header() {
   return (
@@ -21,7 +14,7 @@ export function Header() {
         background: "rgba(250,249,245,0.86)",
         backdropFilter: "blur(8px)",
         WebkitBackdropFilter: "blur(8px)",
-        borderBottom: "1px solid rgba(20,20,19,0.08)",
+        borderBottom: `1px solid ${colors.border.dim}`,
         boxSizing: "border-box",
       }}
     >
@@ -33,31 +26,27 @@ export function Header() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          fontFamily: "var(--font-inter), system-ui, sans-serif",
+          gap: 16,
+          fontFamily: fontStack.sans,
         }}
       >
         <Link
           href="#top"
+          className="link-primary"
           style={{
-            fontFamily: "var(--font-fraunces), Georgia, serif",
+            fontFamily: fontStack.serif,
             fontWeight: 500,
-            fontSize: 18,
+            fontSize: "var(--nav-logo-size)",
             letterSpacing: "-0.01em",
-            color: "#141413",
+            whiteSpace: "nowrap",
           }}
         >
           Dylan Tombs.
         </Link>
 
-        <nav style={{ display: "flex", gap: 28, fontSize: 13, fontWeight: 500, color: "#57564f" }}>
-          {NAV.map(({ label, href }) => (
-            <Link
-              key={label}
-              href={href}
-              style={{ color: "#57564f" }}
-              onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "#141413")}
-              onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#57564f")}
-            >
+        <nav style={{ display: "flex", gap: "var(--nav-gap)", fontSize: 13, fontWeight: 500 }}>
+          {NAV_LINKS.map(({ label, href }) => (
+            <Link key={label} href={href} className="link-secondary">
               {label}
             </Link>
           ))}

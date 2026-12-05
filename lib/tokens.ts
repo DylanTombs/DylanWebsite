@@ -45,6 +45,13 @@ export const fonts = {
   mono: ["var(--font-jetbrains-mono)", "Menlo", "Monaco", "monospace"],
 } as const;
 
+/** CSS font-family strings for inline styles. */
+export const fontStack = {
+  serif: fonts.serif.join(", "),
+  sans: fonts.sans.join(", "),
+  mono: fonts.mono.join(", "),
+} as const;
+
 export const spacing = {
   section: "120px",
   container: "1120px",

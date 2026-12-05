@@ -11,6 +11,11 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Anchor targets land below the sticky header */
+  [id] {
+    scroll-margin-top: var(--header-offset);
+  }
+
   body {
     @apply bg-bg-base font-sans text-text-primary;
     margin: 0;
@@ -44,17 +49,35 @@
 }
 
 @layer utilities {
-  .tree-link {
+  /* Link colour + hover live here, not inline: inline colours override :hover. */
+  .link-faint {
     color: #a3a199;
   }
-  .tree-link:hover {
+  .link-muted {
+    color: #83817a;
+  }
+  .link-secondary {
+    color: #57564f;
+  }
+  .link-faint:hover,
+  .link-muted:hover,
+  .link-secondary:hover {
     color: #141413;
+  }
+  .link-primary {
+    color: #141413;
+  }
+  .link-primary:hover {
+    color: #6b6a64;
   }
 }
 
 /* ── Responsive tokens ── */
 :root {
   --r-gutter: 64px;
+  --header-offset: 72px;
+  --nav-gap: 28px;
+  --nav-logo-size: 18px;
   --font-hero: 88px;
   --font-we-hl: 76px;
   --font-proj-hl: 96px;
@@ -69,6 +92,9 @@
 @media (max-width: 640px) {
   :root {
     --r-gutter: 20px;
+    --header-offset: 60px;
+    --nav-gap: 14px;
+    --nav-logo-size: 16px;
     --font-hero: 50px;
     --font-we-hl: 46px;
     --font-proj-hl: 54px;

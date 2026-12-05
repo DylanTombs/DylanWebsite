@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { meta, skills } from "@/data/cv";
+import { CONNECT_LINKS } from "@/data/site";
 
 const SKILL_ITEMS = [
   "Python",
@@ -73,6 +73,7 @@ export function Contact() {
       >
         {/* Radial skills diagram */}
         <div
+          id="skills"
           style={{
             flex: "none",
             position: "relative",
@@ -193,18 +194,14 @@ export function Contact() {
               color: "#141413",
             }}
           >
-            {[
-              { label: "Email", href: `mailto:${meta.email}` },
-              { label: "GitHub", href: meta.github },
-              { label: "LinkedIn", href: meta.linkedin },
-            ].map(({ label, href }) => (
+            {CONNECT_LINKS.map(({ label, href }) => (
               <Link
                 key={label}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="link-primary"
                 style={{
-                  color: "#141413",
                   borderBottom: "1px solid rgba(20,20,19,0.25)",
                   paddingBottom: 3,
                 }}

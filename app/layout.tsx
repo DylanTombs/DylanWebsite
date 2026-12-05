@@ -62,9 +62,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
-      <body>
-        <div style={{ overflowX: "hidden" }}>{children}</div>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

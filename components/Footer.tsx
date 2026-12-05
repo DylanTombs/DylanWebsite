@@ -1,18 +1,5 @@
 import Link from "next/link";
-import { meta } from "@/data/cv";
-
-const SITE_LINKS = [
-  { label: "Work", href: "#work-experience" },
-  { label: "Skills", href: "#contact" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
-];
-
-const CONNECT_LINKS = [
-  { label: "GitHub", href: meta.github },
-  { label: "LinkedIn", href: meta.linkedin },
-  { label: "Email", href: `mailto:${meta.email}` },
-];
+import { CONNECT_LINKS, NAV_LINKS } from "@/data/site";
 
 const colStyle: React.CSSProperties = {
   display: "flex",
@@ -28,8 +15,6 @@ const colHeadStyle: React.CSSProperties = {
   letterSpacing: "0.04em",
   marginBottom: 4,
 };
-
-const linkStyle: React.CSSProperties = { color: "#83817a" };
 
 export function Footer() {
   return (
@@ -74,8 +59,8 @@ export function Footer() {
           <div className="footer-nav" style={{ display: "flex", gap: 56, fontSize: 13 }}>
             <div style={colStyle}>
               <div style={colHeadStyle}>Site</div>
-              {SITE_LINKS.map(({ label, href }) => (
-                <Link key={label} href={href} style={linkStyle}>
+              {NAV_LINKS.map(({ label, href }) => (
+                <Link key={label} href={href} className="link-muted">
                   {label}
                 </Link>
               ))}
@@ -88,7 +73,7 @@ export function Footer() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={linkStyle}
+                  className="link-muted"
                 >
                   {label}
                 </Link>
