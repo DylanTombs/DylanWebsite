@@ -72,7 +72,6 @@ export interface SkillGroup {
 export const meta = {
   name: "Dylan Tombs",
   email: "dylantombs2006@icloud.com",
-  phone: "[removed]",
   github: "https://github.com/DylanTombs",
   linkedin: "https://www.linkedin.com/in/dylantombs/",
 } as const;
