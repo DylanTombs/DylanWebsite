@@ -85,18 +85,18 @@ export const experience: readonly Experience[] = [
     kind: "full-time",
     period: { start: "Dec 2025", current: true },
     bullets: [
-      "Worked within frontend re-architecture of production report-generation system, migrating from Angular to native React while preserving API compatibility and report integrity.",
+      "Led the frontend re-architecture of a production report-generation system, migrating from Angular to native React while preserving API compatibility and report integrity.",
       "Designed and implemented an MCP (Model Context Protocol) server over the company data catalogue, enabling live grounded AI-assisted data discovery",
     ],
   },
   {
-    role: "Software Engineer Intern",
+    role: "Software Engineer",
     company: "DeepLearnHS",
     kind: "internship",
     period: { start: "Jun 2025", end: "Aug 2025", current: false },
     bullets: [
       "Refactored and deployed an Azure Function pipeline for a new AU region, introducing Durable Functions to parallelise workflows,",
-      "Migrated 10 Azure services to Terraform, enabling infrastructure-as-code provisioning across the engineering team and eliminating manual Azure portal configurationMigrated [X] Azure services to Terraform, enabling infrastructure-as-code provisioning across the engineering team and eliminating manual Azure portal configuration",
+      "Migrated 15 Azure services to Terraform, enabling infrastructure-as-code provisioning across the engineering team and eliminating manual Azure portal configuration.",
     ],
   },
   {
@@ -117,10 +117,11 @@ export const projects: readonly Project[] = [
     name: "Distributed Backtesting Engine",
     stack: ["Python", "C++", "LibTorch", "Docker"],
     bullets: [
-      "Removed Python runtime dependency by deploying models via TorchScript in C++, enabling standalone execution and simplifying deployment.",
-      "Reduced data processing time by 2× across multi-symbol workloads by parallelising symbol processing and sharing a single model instance across strategies to reduce memory overhead.",
+      "Removed Python runtime dependency by deploying models via TorchScript in C++, cutting inference latency by 70% (30 ms average).",
+      "Shipped as a Chrome extension for backtesting trading strategies against real price history.",
+      "Parallelised multi-symbol processing and shared a single model instance across strategies to reduce memory overhead.",
       "Built a modular event-driven architecture (market, feature, execution events) supporting plug-in strategies without modifying core engine components.",
-      "Increased test coverage to 80%+ across Python and C++ layers using pytest and Google Test, covering 6 core engine components.",
+      "Increased test coverage to 93% across Python and C++ layers using pytest and Google Test, covering 6 core engine components.",
       "Implemented CI/CD pipeline (pytest, ctest, CodeQL, Docker) enforcing build reliability and automated testing; production images exclude the compiler toolchain.",
     ],
   },
@@ -129,7 +130,7 @@ export const projects: readonly Project[] = [
     stack: ["Java", "Spring Boot", "AWS", "Redis", "PostgreSQL"],
     bullets: [
       "Built a URL shortening service using Spring Boot with a modular architecture and schema versioning via Flyway.",
-      "Integrated Redis read-through caching on the redirect path, reducing database load and lowering median redirect latency by 30% for high-frequency short codes.",
+      "Integrated Redis read-through caching on the redirect path, reducing database load and lowering median redirect latency by 35% for high-frequency short codes.",
       "Built two-tier rate limiting: AWS WAF (100 req / 5 min) and application-level token buckets (60 req/min for redirects, 10/min for creation).",
       "Added monitoring for latency, traffic, and cache hit rates via Micrometer metrics exported to AWS CloudWatch, enabling performance tuning and capacity planning.",
       "Achieved ≥80% line coverage via JaCoCo; integration tests use isolated PostgreSQL and Redis instances via Testcontainers for production-like environments.",
