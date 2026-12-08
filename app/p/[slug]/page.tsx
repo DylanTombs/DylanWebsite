@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { NEWSLETTER_POSTS, SITE_URL, findPost, substackUrl } from "@/data/newsletter";
+import { NEWSLETTER_POSTS, SITE_URL, cardImage, findPost, substackUrl } from "@/data/newsletter";
 
 type Props = { params: { slug: string } };
 
@@ -15,7 +15,8 @@ export function generateMetadata({ params }: Props): Metadata {
   const post = findPost(params.slug);
   if (!post) return {};
 
-  // Card images come from opengraph-image.tsx / twitter-image.tsx.
+  const image = { url: cardImage(post.slug), width: 1200, height: 630, alt: post.title };
+
   return {
     metadataBase: new URL(SITE_URL),
     title: { absolute: post.title },
@@ -26,11 +27,13 @@ export function generateMetadata({ params }: Props): Metadata {
       url: `/p/${post.slug}`,
       title: post.title,
       description: post.description,
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.description,
+      images: [image],
     },
     robots: { index: false, follow: true },
   };

@@ -5,10 +5,12 @@ import { ImageResponse } from "next/og";
 
 import { NEWSLETTER_AUTHOR, NEWSLETTER_POSTS, findPost } from "@/data/newsletter";
 
+// Renders a post's share card at /p/<slug>/card. X wouldn't load this PNG
+// route directly as twitter:image, so save the output to
+// public/newsletter/<slug>-card.jpg and the share page points at that file.
+
 // 1200x630 is fully shown (no crop) in X's large card.
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
-export const alt = "Newsletter post preview";
+const size = { width: 1200, height: 630 };
 
 const NAVY = "#1b2366";
 const SUBTITLE = "#b9b8f5";
@@ -29,9 +31,9 @@ const clamp = (lines: number) =>
     overflow: "hidden",
   }) as const;
 
-export default async function Image({ params }: { params: { slug: string } }) {
+export async function GET(_req: Request, { params }: { params: { slug: string } }) {
   const post = findPost(params.slug);
-  if (!post) throw new Error(`Unknown newsletter post: ${params.slug}`);
+  if (!post) return new Response("Unknown newsletter post", { status: 404 });
 
   const [cover, avatar, regular, semibold, bold] = await Promise.all([
     publicDataUrl(post.cover, "image/jpeg"),
