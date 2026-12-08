@@ -4,7 +4,7 @@
 // forwards readers to the Substack post. Add one entry per post to share.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const SITE_URL = "https://dylantombs.com";
+export const SITE_URL = "https://www.dylantombs.com";
 export const SUBSTACK_URL = "https://dylantombs.substack.com";
 
 export type NewsletterPost = {
