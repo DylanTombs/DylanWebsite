@@ -4,6 +4,8 @@
 // forwards readers to the Substack post. Add one entry per post to share.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import posts from "./newsletter.json";
+
 export const SITE_URL = "https://www.dylantombs.com";
 export const SUBSTACK_URL = "https://dylantombs.substack.com";
 
@@ -24,17 +26,8 @@ export type NewsletterPost = {
   readonly cover: string;
 };
 
-export const NEWSLETTER_POSTS: readonly NewsletterPost[] = [
-  {
-    slug: "openai-and-anthropic-say-go-post",
-    title: "OpenAI and Anthropic say go post-quantum.",
-    description:
-      "This week AI labs found holes in internet encryption, Amazon gave away a huge coding model, and there's a 5-minute check you can run tonight. 3-minute read.",
-    excerpt:
-      "On Friday, OpenAI and Anthropic put out a joint statement. While testing unreleased models, both labs separately found weaknesses in some of the encryption the internet runs on.",
-    cover: "/newsletter/openai-and-anthropic-say-go-post.jpg",
-  },
-];
+// Entries are written by `npm run share -- <substack post url>`.
+export const NEWSLETTER_POSTS: readonly NewsletterPost[] = posts;
 
 export const findPost = (slug: string): NewsletterPost | undefined =>
   NEWSLETTER_POSTS.find((post) => post.slug === slug);

@@ -1,0 +1,9 @@
+[
+  {
+    "slug": "openai-and-anthropic-say-go-post",
+    "title": "OpenAI and Anthropic say go post-quantum.",
+    "description": "This week AI labs found holes in internet encryption, Amazon gave away a huge coding model, and there's a 5-minute check you can run tonight. 3-minute read.",
+    "excerpt": "On Friday, OpenAI and Anthropic put out a joint statement. While testing unreleased models, both labs separately found weaknesses in some of the encryption the internet runs on.",
+    "cover": "/newsletter/openai-and-anthropic-say-go-post.jpg"
+  }
+]

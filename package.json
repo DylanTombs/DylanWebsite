@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "share": "node scripts/share-newsletter.mjs"
   },
   "dependencies": {
     "next": "^14.2.35",
