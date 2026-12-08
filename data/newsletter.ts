@@ -7,12 +7,21 @@
 export const SITE_URL = "https://www.dylantombs.com";
 export const SUBSTACK_URL = "https://dylantombs.substack.com";
 
+export const NEWSLETTER_AUTHOR = {
+  name: "Dylan Tombs",
+  /** Path under /public. */
+  avatar: "/newsletter/avatar.jpg",
+} as const;
+
 export type NewsletterPost = {
   readonly slug: string;
   readonly title: string;
+  /** Substack subtitle — also used as the meta description. */
   readonly description: string;
-  /** Path under /public, 1200x675 for summary_large_image. */
-  readonly image: string;
+  /** Opening lines of the post, shown at the bottom of the card. */
+  readonly excerpt: string;
+  /** Cover image path under /public; drawn behind the card text. */
+  readonly cover: string;
 };
 
 export const NEWSLETTER_POSTS: readonly NewsletterPost[] = [
@@ -21,7 +30,9 @@ export const NEWSLETTER_POSTS: readonly NewsletterPost[] = [
     title: "OpenAI and Anthropic say go post-quantum.",
     description:
       "This week AI labs found holes in internet encryption, Amazon gave away a huge coding model, and there's a 5-minute check you can run tonight. 3-minute read.",
-    image: "/newsletter/openai-and-anthropic-say-go-post.jpg",
+    excerpt:
+      "On Friday, OpenAI and Anthropic put out a joint statement. While testing unreleased models, both labs separately found weaknesses in some of the encryption the internet runs on.",
+    cover: "/newsletter/openai-and-anthropic-say-go-post.jpg",
   },
 ];
 

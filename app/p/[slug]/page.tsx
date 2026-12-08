@@ -15,8 +15,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const post = findPost(params.slug);
   if (!post) return {};
 
-  const image = { url: `${SITE_URL}${post.image}`, width: 1200, height: 675, alt: post.title };
-
+  // Card images come from opengraph-image.tsx / twitter-image.tsx.
   return {
     metadataBase: new URL(SITE_URL),
     title: { absolute: post.title },
@@ -27,13 +26,11 @@ export function generateMetadata({ params }: Props): Metadata {
       url: `/p/${post.slug}`,
       title: post.title,
       description: post.description,
-      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.description,
-      images: [image],
     },
     robots: { index: false, follow: true },
   };
