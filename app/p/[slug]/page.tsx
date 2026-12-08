@@ -39,8 +39,8 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-// Forwarding is client-side on purpose: a server redirect would send X's
-// crawler to substack.com, where it refuses to build a card.
+// Forwarding is JS-only on purpose: a server redirect or <meta refresh> would
+// send X's crawler to substack.com, where it refuses to build a card.
 export default function NewsletterForward({ params }: Props) {
   const post = findPost(params.slug);
   if (!post) notFound();
@@ -49,7 +49,6 @@ export default function NewsletterForward({ params }: Props) {
 
   return (
     <main className="flex min-h-screen items-center justify-center p-8 text-center">
-      <meta httpEquiv="refresh" content={`0; url=${target}`} />
       <script
         dangerouslySetInnerHTML={{ __html: `window.location.replace(${JSON.stringify(target)})` }}
       />
