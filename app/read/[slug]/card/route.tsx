@@ -5,9 +5,8 @@ import { ImageResponse } from "next/og";
 
 import { NEWSLETTER_AUTHOR, NEWSLETTER_POSTS, findPost } from "@/data/newsletter";
 
-// Renders a post's share card at /p/<slug>/card. X wouldn't load this PNG
-// route directly as twitter:image, so save the output to
-// public/newsletter/<slug>-card.jpg and the share page points at that file.
+// Renders a post's share card at /read/<slug>/card. Save the output as
+// public/newsletter/<slug>-card.jpg: the share page uses that static file.
 
 // 1200x630 is fully shown (no crop) in X's large card.
 const size = { width: 1200, height: 630 };

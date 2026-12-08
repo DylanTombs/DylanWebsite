@@ -21,10 +21,10 @@ export function generateMetadata({ params }: Props): Metadata {
     metadataBase: new URL(SITE_URL),
     title: { absolute: post.title },
     description: post.description,
-    alternates: { canonical: `/p/${post.slug}` },
+    alternates: { canonical: `/read/${post.slug}` },
     openGraph: {
       type: "article",
-      url: `/p/${post.slug}`,
+      url: `/read/${post.slug}`,
       title: post.title,
       description: post.description,
       images: [image],

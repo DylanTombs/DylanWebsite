@@ -39,7 +39,7 @@ export const NEWSLETTER_POSTS: readonly NewsletterPost[] = [
 export const findPost = (slug: string): NewsletterPost | undefined =>
   NEWSLETTER_POSTS.find((post) => post.slug === slug);
 
-/** Static card image rendered from /p/<slug>/card. */
+/** Static card image rendered from /read/<slug>/card. */
 export const cardImage = (slug: string): string => `/newsletter/${slug}-card.jpg`;
 
 export const substackUrl = (slug: string): string => `${SUBSTACK_URL}/p/${slug}`;
