@@ -40,16 +40,17 @@ const PROJECTS: readonly ShowcaseItem[] = [
   },
   {
     id: "simulations",
-    name: "Physics simulations.",
-    role: "Python notebooks",
+    name: "Maths simulations.",
+    role: "Open source",
     description:
-      "Chaos, waves, galaxies and fractals, simulated in NumPy and animated with Matplotlib. Most start from a few lines of maths and end up somewhere you wouldn't guess.",
+      "Chaos, waves, galaxies and fractals, simulated from scratch in NumPy and animated with Matplotlib. Most start from a few lines of maths and end up somewhere you wouldn't guess, and every one renders with a single command.",
     stats: [
+      { value: "11", label: "Simulations" },
       { value: "100,000", label: "Slime mould agents" },
-      { value: "8,000", label: "Stars" },
       { value: "40", label: "Pendulums" },
     ],
     tools: ["Python", "NumPy", "Matplotlib"],
+    link: { label: "View on GitHub", href: "https://github.com/DylanTombs/maths-simulations" },
     media: <SimulationGrid />,
   },
 ];
