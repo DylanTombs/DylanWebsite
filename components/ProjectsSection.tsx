@@ -1,4 +1,4 @@
-import { ProjectShowcase } from "./ProjectShowcase";
+import { ProjectTabs } from "./ProjectTabs";
 import { TerminalWindow } from "./TerminalWindow";
 import { PillList } from "./Pill";
 import { StatList } from "./StatList";
@@ -13,24 +13,6 @@ const STAT_ITEMS = [
 export function ProjectsSection() {
   return (
     <div id="projects" style={{ width: "100%", background: colors.bg.base }}>
-      {/* Bath Hack */}
-      <ProjectShowcase
-        headline="Bath Hack."
-        description="Won 1st place engineering a multi-agent hospital simulation, where doctors and patients were distinct LLM-powered agents making decisions under configurable stress conditions. Every agent ran in the simulation loop over WebSockets, keeping a single source of truth for hospital state independent of AI response time."
-        stats={[
-          { value: "500ms", label: "Fixed tick rate" },
-          { value: "5+", label: "Agent types" },
-          { value: "1st", label: "Bath Hack 2026" },
-        ]}
-        tools={["Python", "Terraform"]}
-        mode="image"
-        images={[
-          "/projects/bath-hack-1.png",
-          "/projects/bath-hack-2.png",
-          "/projects/bath-hack-3.jpg",
-        ]}
-      />
-
       {/* Backtesting Engine — custom layout matching design */}
       <div
         style={{
@@ -73,11 +55,10 @@ export function ProjectsSection() {
             />
             <h2
               style={{
-                fontFamily: fontStack.serif,
-                fontWeight: 500,
+                fontWeight: 700,
                 fontSize: "var(--font-section-hl)",
                 lineHeight: 1.05,
-                letterSpacing: "-0.01em",
+                letterSpacing: "-0.04em",
                 color: colors.text.primary,
                 margin: 0,
                 textAlign: "center",
@@ -90,23 +71,24 @@ export function ProjectsSection() {
           <div
             style={{
               width: "100%",
+              maxWidth: 900,
               display: "flex",
               flexWrap: "wrap",
               alignItems: "center",
               justifyContent: "space-between",
-              gap: 20,
+              gap: 28,
             }}
           >
             {/* Left: description + stats + pills */}
-            <div style={{ flex: "none", maxWidth: 420, minWidth: 0, width: "100%" }}>
+            <div style={{ flex: "none", maxWidth: 460, minWidth: 0, width: "100%" }}>
               <p
                 style={{
                   fontFamily: fontStack.sans,
                   fontWeight: 400,
-                  fontSize: 18,
+                  fontSize: 15,
                   lineHeight: 1.55,
                   color: colors.text.muted,
-                  margin: "0 0 40px",
+                  margin: "0 0 24px",
                 }}
               >
                 Built a distributed backtesting engine in Python and C++, shipped as a Chrome
@@ -117,31 +99,20 @@ export function ProjectsSection() {
                 shipping, to avoid bloated or fragile code that AI does fail at.
               </p>
 
-              <StatList stats={STAT_ITEMS} marginBottom={32} />
+              <StatList stats={STAT_ITEMS} valueSize={24} marginBottom={22} />
 
               <PillList items={["Python", "C++", "Claude"]} />
             </div>
 
             {/* Right: terminal */}
-            <div style={{ flex: "none", width: "min(480px, 100%)" }}>
+            <div style={{ flex: "none", width: "min(380px, 100%)" }}>
               <TerminalWindow />
             </div>
           </div>
         </div>
       </div>
 
-      {/* URL Shortener */}
-      <ProjectShowcase
-        headline="URL Shortener."
-        description="A system design sandbox, built for me to understand how data-intensive systems stay reliable at scale and produce it. Redis caching, two-tier rate limiting which bridged the system design theory I've studied to life into something testable and monitorable."
-        stats={[
-          { value: "35%", label: "Latency reduction" },
-          { value: "2", label: "Rate limit tiers" },
-          { value: "AWS", label: "Deployment" },
-        ]}
-        tools={["Redis", "AWS"]}
-        mode="diagram"
-      />
+      <ProjectTabs />
     </div>
   );
 }

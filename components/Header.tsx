@@ -11,7 +11,7 @@ export function Header() {
         left: 0,
         width: "100%",
         zIndex: 50,
-        background: "rgba(250,249,245,0.86)",
+        background: "rgba(14,13,18,0.82)",
         backdropFilter: "blur(8px)",
         WebkitBackdropFilter: "blur(8px)",
         borderBottom: `1px solid ${colors.border.dim}`,
@@ -34,10 +34,9 @@ export function Header() {
           href="#top"
           className="link-primary"
           style={{
-            fontFamily: fontStack.serif,
-            fontWeight: 500,
+            fontWeight: 700,
             fontSize: "var(--nav-logo-size)",
-            letterSpacing: "-0.01em",
+            letterSpacing: "-0.04em",
             whiteSpace: "nowrap",
           }}
         >
@@ -45,8 +44,12 @@ export function Header() {
         </Link>
 
         <nav style={{ display: "flex", gap: "var(--nav-gap)", fontSize: 13, fontWeight: 500 }}>
-          {NAV_LINKS.map(({ label, href }) => (
-            <Link key={label} href={href} className="link-secondary">
+          {NAV_LINKS.map(({ label, href, wideOnly }) => (
+            <Link
+              key={label}
+              href={href}
+              className={wideOnly ? "link-secondary wide-only" : "link-secondary"}
+            >
               {label}
             </Link>
           ))}

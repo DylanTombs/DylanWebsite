@@ -1,5 +1,26 @@
 [
   {
+    "slug": "weekly-roundup-how-to-actually-set",
+    "title": "Weekly Roundup - How to actually set up an actual LoRA adapter.",
+    "description": "A 5-minute read on training your own adapter, plus this week’s news and tools.",
+    "excerpt": "Microsoft was down for over 24 hours this week and Nvidia’s board is looking into its own CEO.",
+    "cover": "/newsletter/weekly-roundup-how-to-actually-set.jpg"
+  },
+  {
+    "slug": "anthropic-hint-at-mcp-issues",
+    "title": "Anthropic hint at MCP issues?",
+    "description": "What a $1.5tn company is saying about MCP fixes",
+    "excerpt": "Anthropic went public on Thursday as ANT with the biggest IPO ever! A fun fact is that they actually created the open standard of agent communication MCP.",
+    "cover": "/newsletter/anthropic-hint-at-mcp-issues.jpg"
+  },
+  {
+    "slug": "are-anthropic-sabotaging-ml-research",
+    "title": "Are Anthropic sabotaging ML Research?",
+    "description": "What actually happened, my take, and a 5-minute fix to try today",
+    "excerpt": "This week: the “Claude sabotages ML research” story that blew up on X. What’s actually happening and a 5-minute fix for agents that go off the rails on long tasks. About 4 minutes.",
+    "cover": "/newsletter/are-anthropic-sabotaging-ml-research.jpg"
+  },
+  {
     "slug": "openai-and-anthropic-say-go-post",
     "title": "OpenAI and Anthropic say go post-quantum.",
     "description": "This week AI labs found holes in internet encryption, Amazon gave away a huge coding model, and there's a 5-minute check you can run tonight. 3-minute read.",

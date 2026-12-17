@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { fontStack } from "@/lib/tokens";
+import { colors, fontStack } from "@/lib/tokens";
+import { WindowFrame } from "./WindowFrame";
 
 const RAW_LINES = [
   { stream: "stdout", text: "Building event-driven core..." },
@@ -12,11 +13,7 @@ const RAW_LINES = [
   { stream: "stdout", text: "Build passed. Deploying to Chrome Web Store." },
 ];
 
-interface Props {
-  monoStyle?: boolean;
-}
-
-export function TerminalWindow({ monoStyle = false }: Props) {
+export function TerminalWindow() {
   const cursor = useRef({ line: 0, char: 0, done: false });
   const [, forceRender] = useState(0);
   const [started, setStarted] = useState(false);
@@ -63,49 +60,37 @@ export function TerminalWindow({ monoStyle = false }: Props) {
 
   const { line: curLine, char: curChar } = cursor.current;
 
-  const visibleLines = RAW_LINES.slice(0, curLine + 1).map((l, i) => {
+  // Every line is laid out from the start, so typing never moves the page below.
+  const lines = RAW_LINES.map((l, i) => {
     const full = `[${l.stream}] ${l.text}`;
+    const typed = i < curLine ? full.length : i === curLine ? curChar : 0;
     return {
-      text: i < curLine ? full : full.slice(0, curChar),
+      typed: full.slice(0, typed),
+      rest: full.slice(typed),
       color: l.stream === "stderr" ? "#c99361" : "#e8e6e0",
     };
   });
 
-  const dot1 = monoStyle ? "rgba(255,255,255,0.28)" : "#ff5f56";
-  const dot2 = monoStyle ? "rgba(255,255,255,0.28)" : "#ffbd2e";
-  const dot3 = monoStyle ? "rgba(255,255,255,0.28)" : "#27c93f";
-
   return (
-    <div
-      ref={containerRef}
-      style={{
-        width: "100%",
-        background: "#1c1b19",
-        borderRadius: 12,
-        boxShadow: "0 30px 60px -24px rgba(20,20,19,0.35)",
-        overflow: "hidden",
-        boxSizing: "border-box",
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "18px 20px" }}>
-        <div style={{ width: 13, height: 13, borderRadius: "50%", background: dot1 }} />
-        <div style={{ width: 13, height: 13, borderRadius: "50%", background: dot2 }} />
-        <div style={{ width: 13, height: 13, borderRadius: "50%", background: dot3 }} />
-      </div>
-      <div
-        style={{
-          padding: "4px 20px 18px",
-          fontFamily: fontStack.mono,
-          fontSize: 17,
-          lineHeight: 1.55,
-        }}
-      >
-        {visibleLines.map((line, i) => (
-          <div key={i} style={{ color: line.color, minHeight: "1.55em" }}>
-            {line.text}
-          </div>
-        ))}
-      </div>
+    <div ref={containerRef}>
+      <WindowFrame>
+        <div
+          style={{
+            padding: "4px 16px 16px",
+            background: colors.bg.surface,
+            fontFamily: fontStack.mono,
+            fontSize: 12.5,
+            lineHeight: 1.6,
+          }}
+        >
+          {lines.map((line, i) => (
+            <div key={i} style={{ color: line.color, minHeight: "1.6em" }}>
+              {line.typed}
+              <span style={{ visibility: "hidden" }}>{line.rest}</span>
+            </div>
+          ))}
+        </div>
+      </WindowFrame>
     </div>
   );
 }

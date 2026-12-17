@@ -23,21 +23,21 @@
   }
 
   a {
-    color: #141413;
+    color: theme("colors.text.primary");
     text-decoration: none;
   }
 
   a:hover {
-    color: #6b6a64;
+    color: theme("colors.text.hover");
   }
 
   ::selection {
-    background: #141413;
-    color: #faf9f5;
+    background: theme("colors.accent");
+    color: theme("colors.text.inverse");
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-text-primary ring-offset-2 ring-offset-bg-base;
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg-base;
   }
 
   /* Prevent desktop layout from squishing on narrow browser windows */
@@ -51,24 +51,24 @@
 @layer utilities {
   /* Link colour + hover live here, not inline: inline colours override :hover. */
   .link-faint {
-    color: #a3a199;
+    color: theme("colors.text.faint");
   }
   .link-muted {
-    color: #83817a;
+    color: theme("colors.text.muted");
   }
   .link-secondary {
-    color: #57564f;
+    color: theme("colors.text.secondary");
   }
   .link-faint:hover,
   .link-muted:hover,
   .link-secondary:hover {
-    color: #141413;
+    color: theme("colors.text.primary");
   }
   .link-primary {
-    color: #141413;
+    color: theme("colors.text.primary");
   }
   .link-primary:hover {
-    color: #6b6a64;
+    color: theme("colors.text.hover");
   }
 }
 
@@ -78,15 +78,9 @@
   --header-offset: 72px;
   --nav-gap: 28px;
   --nav-logo-size: 18px;
-  --font-hero: 88px;
-  --font-we-hl: 76px;
-  --font-proj-hl: 96px;
-  --font-section-hl: 56px;
+  --font-section-hl: 64px;
   --cg-cell: 12px;
   --cg-gap: 6px;
-  --we-wave-bottom: 96px;
-  --whale-size: 80px;
-  --whale-top: -18px;
 }
 
 @media (max-width: 640px) {
@@ -95,35 +89,13 @@
     --header-offset: 60px;
     --nav-gap: 14px;
     --nav-logo-size: 16px;
-    --font-hero: 50px;
-    --font-we-hl: 46px;
-    --font-proj-hl: 54px;
     --font-section-hl: 38px;
     --cg-cell: 8px;
     --cg-gap: 3px;
-    --we-wave-bottom: 64px;
-    --whale-size: 52px;
-    --whale-top: -12px;
   }
 
-  /* Hide WorkExperience floating pill tags and whale/wave on mobile */
-  .we-float-tag {
+  .wide-only {
     display: none;
-  }
-  .we-whale-wave {
-    display: none;
-  }
-
-  /* Branch graph labels scale with the SVG */
-  .bg-tag {
-    font-size: 8px !important;
-    padding: 3px 6px !important;
-    border-radius: 3px !important;
-  }
-
-  /* Hero file tree: allow horizontal scroll rather than breaking layout */
-  .hero-tree pre {
-    overflow-x: auto;
   }
 
   /* Footer nav columns: wrap and reduce gap */

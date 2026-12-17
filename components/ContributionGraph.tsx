@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { colors, fontStack } from "@/lib/tokens";
 
-const COLORS = ["rgba(20,20,19,0.06)", "#9be9a8", "#40c463", "#30a14e", "#216e39"];
+const COLORS = ["rgba(238,238,232,0.07)", "#0e4429", "#006d32", "#26a641", "#39d353"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const WEEKS = 52;
@@ -47,10 +47,10 @@ export function ContributionGraph() {
     >
       <h2
         style={{
-          fontFamily: fontStack.serif,
-          fontWeight: 500,
-          fontSize: 32,
-          letterSpacing: "-0.01em",
+          fontWeight: 700,
+          fontSize: "var(--font-section-hl)",
+          lineHeight: 1.02,
+          letterSpacing: "-0.04em",
           color: colors.text.primary,
           margin: "0 0 40px",
           textAlign: "center",

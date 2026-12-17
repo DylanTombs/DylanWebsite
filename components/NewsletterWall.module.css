@@ -1,0 +1,94 @@
+.wall {
+  --tile: clamp(150px, min(12.5vw, 23svh), 196px);
+  --gap: clamp(10px, 1vw, 16px);
+  --drift: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  max-width: 1880px;
+  margin: 0 auto;
+  overflow: hidden;
+  /* Room for the focus ring and hover lift, which overflow would cut off. */
+  padding: 8px 0;
+  mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+}
+.row {
+  display: flex;
+  justify-content: center;
+  gap: var(--gap);
+  transform: translateX(var(--shift, 0px));
+}
+.row:first-child {
+  --shift: calc(var(--tile) * -0.25);
+}
+.row:last-child {
+  --shift: calc(var(--tile) * 0.25);
+}
+
+.issue,
+.empty {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--tile);
+  height: var(--tile);
+  border: 1px solid theme("colors.border.dim");
+  border-radius: 18px;
+  background: theme("colors.bg.surface");
+}
+.issue {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-color: theme("colors.border.default");
+  background: theme("colors.bg.elevated");
+  transition: transform 0.25s ease-out;
+}
+.issue:hover {
+  transform: translateY(-4px);
+}
+.cover {
+  position: relative;
+  flex: none;
+  aspect-ratio: 16 / 9;
+}
+.cover img {
+  object-fit: cover;
+}
+.title {
+  display: -webkit-box;
+  margin: auto 12px;
+  overflow: hidden;
+  font-size: clamp(13px, 1vw, 15px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+@media (max-width: 640px) {
+  .wall {
+    mask-image: none;
+  }
+}
+
+/* Neighbouring rows slide past each other as the page scrolls. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .row {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+    .row:nth-child(even) {
+      animation-direction: reverse;
+    }
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(calc(var(--shift, 0px) + var(--drift)));
+  }
+  to {
+    transform: translateX(calc(var(--shift, 0px) - var(--drift)));
+  }
+}

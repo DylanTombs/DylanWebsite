@@ -1,0 +1,75 @@
+/* Photo pushed far down in exposure so the white text sits on it cleanly. */
+.contact {
+  position: relative;
+  overflow: hidden;
+  background: #0b0b0c;
+  color: #f5f4ef;
+}
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/contact-bg.jpg") center 40% / cover no-repeat;
+  filter: brightness(0.32) saturate(0.85);
+}
+.contact::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.35),
+    rgba(0, 0, 0, 0.15) 45%,
+    rgba(0, 0, 0, 0.55)
+  );
+}
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 96px var(--r-gutter) 112px;
+  text-align: center;
+}
+.avatar {
+  border-radius: 50%;
+}
+.contact h2 {
+  margin: 20px 0 10px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.contact p {
+  margin: 0 0 28px;
+  color: rgba(245, 244, 239, 0.78);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.actions a {
+  padding: 11px 22px;
+  border: 1px solid rgba(245, 244, 239, 0.45);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: border-color 0.2s ease-out;
+}
+.actions a:hover {
+  border-color: #f5f4ef;
+}
+.actions .primary {
+  border-color: #f5f4ef;
+  background: #f5f4ef;
+  color: #141413;
+}

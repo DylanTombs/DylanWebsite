@@ -31,3 +31,7 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Raw captures; the trimmed versions next to them are what ships
+public/hero/*.mov
+public/hero/Screen*

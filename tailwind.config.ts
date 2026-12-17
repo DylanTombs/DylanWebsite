@@ -15,11 +15,10 @@ const config: Config = {
         },
         text: colors.text,
         pill: colors.pill,
-        branch: colors.branch,
+        accent: colors.accent,
         status: colors.status,
       },
       fontFamily: {
-        serif: [...fonts.serif],
         sans: [...fonts.sans],
         mono: [...fonts.mono],
       },

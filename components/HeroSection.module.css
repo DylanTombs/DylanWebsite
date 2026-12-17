@@ -1,0 +1,64 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: calc(100svh - 64px);
+  min-height: 640px;
+  max-height: 1040px;
+  padding: clamp(20px, 3vw, 44px) var(--r-gutter) 32px;
+  overflow: hidden;
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  margin: 0 auto;
+  font-size: clamp(84px, min(15vw, 23svh), 240px);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+}
+.name span:last-child {
+  margin-left: 0.95em;
+}
+
+.ring {
+  position: absolute;
+  inset: 23% 0 1%;
+}
+
+/* Sits over the ring, so let drags through everywhere but the links. */
+.footer {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  font-size: 16px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+.links {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  pointer-events: auto;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 560px;
+    max-height: 640px;
+  }
+  .name span:last-child {
+    margin-left: 0.3em;
+  }
+  .ring {
+    inset: 0 0 16%;
+  }
+}

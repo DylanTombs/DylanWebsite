@@ -23,7 +23,7 @@ export function Footer() {
       style={{
         width: "100%",
         background: colors.bg.base,
-        borderTop: "1px solid rgba(20,20,19,0.08)",
+        borderTop: `1px solid ${colors.border.dim}`,
         boxSizing: "border-box",
         padding: "56px var(--r-gutter) 32px",
         fontFamily: fontStack.sans,
@@ -42,10 +42,9 @@ export function Footer() {
           <div style={{ maxWidth: 320 }}>
             <div
               style={{
-                fontFamily: fontStack.serif,
-                fontWeight: 500,
+                fontWeight: 700,
                 fontSize: 20,
-                letterSpacing: "-0.01em",
+                letterSpacing: "-0.04em",
                 color: colors.text.primary,
                 marginBottom: 10,
               }}
@@ -85,7 +84,7 @@ export function Footer() {
 
         <div
           style={{
-            borderTop: "1px solid rgba(20,20,19,0.08)",
+            borderTop: `1px solid ${colors.border.dim}`,
             paddingTop: 20,
             fontSize: 12,
             color: colors.text.faint,
