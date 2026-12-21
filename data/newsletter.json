@@ -33,5 +33,12 @@
     "description": "OpenAI released GPT-6.3 Astra on Thursday. Here's whether it lives up to the hype, what people have built with it already, and how to try it yourself. About 4 minutes.",
     "excerpt": "OpenAI released GPT-6.3 Astra on Thursday - what it can do, what people built and how to try it.",
     "cover": "/newsletter/is-gpt-63-astra-the-best-model-yet.jpg"
+  },
+  {
+    "slug": "behind-the-viral-gpt-63-astra-experiments",
+    "title": "Behind the viral GPT-6.3 Astra experiments..",
+    "description": "We have all seen the GPT-6.3 Astra clips this week about how it can analyse videos and do some extraordinary things with it! Here’s the breakdown of how you can do the same. ",
+    "excerpt": "Open AI’s Astra anouncement video. Credit: Open AIYou've probably seen the GPT-6.3 Astra clips this week from guessing your phone password to lip reading.",
+    "cover": "/newsletter/behind-the-viral-gpt-63-astra-experiments.jpg"
   }
 ]
