@@ -1,63 +1,74 @@
-/** Cover-crop focal point, 0–1 on each axis. */
-export interface FocalPoint {
-  readonly x: number;
-  readonly y: number;
+export interface HeroCard {
+  readonly name: string;
+  readonly href: string;
+  readonly still: string;
+  /** A silent looping mp4. */
+  readonly clip?: string;
+  /** Centre of the card, measured from the middle of the collage. */
+  readonly at: readonly [x: number, y: number];
+  readonly size: readonly [width: number, height: number];
+  /** CSS object-position, for pictures that aren't centred. */
+  readonly focus?: string;
+  /** For pictures whose background is grey rather than black. */
+  readonly deepen?: boolean;
 }
 
-interface CardBase {
-  readonly id: string;
-  /** Where a click on the card goes. Leave out for a card that isn't a link. */
-  readonly href?: string;
-}
+const simulation = (
+  file: string,
+  name: string,
+  at: HeroCard["at"],
+  size: HeroCard["size"],
+): HeroCard => ({
+  name,
+  at,
+  size,
+  href: "#simulations",
+  still: `/hero/posters/${file}.jpg`,
+  clip: `/hero/${file}.mp4`,
+});
 
-/** A card showing a picture. Drop the file in public/hero/ and point `src` at it. */
-export interface ImageCard extends CardBase {
-  readonly kind: "image";
-  readonly src: string;
-  readonly focus?: FocalPoint;
-  /** 1 = cover the card exactly, 2 = zoomed in to double. */
-  readonly zoom?: number;
-}
-
-/** A silent looping clip. Crop it to the card's shape (square) before adding it. */
-export interface VideoCard extends CardBase {
-  readonly kind: "video";
-  readonly src: string;
-}
-
-/** A card drawn from text, for projects with no picture yet. */
-export interface TextCard extends CardBase {
-  readonly kind: "text";
-  readonly label: string;
-  readonly title: string;
-  readonly caption: string;
-  readonly background: string;
-  readonly color: string;
-}
-
-export type HeroCard = ImageCard | VideoCard | TextCard;
-
-/** Order here is order around the ring. */
+/**
+ * A tilted oval of cards packed edge to edge. Positions and sizes are
+ * percentages of the collage's width. Later cards sit on top of earlier ones.
+ */
 export const heroCards: readonly HeroCard[] = [
+  simulation("mandelbrot", "Mandelbrot zoom", [-27.2, -16.5], [11.4, 14.5]),
   {
-    id: "photo-circle",
-    kind: "image",
-    src: "/hero/photo-4716.jpg",
-    focus: { x: 0.42, y: 0.4 },
-    zoom: 1.3,
+    name: "DeepLearnHS",
+    href: "#deeplearnhs",
+    still: "/hero/deeplearnhs.jpg",
+    at: [-10.7, -13.4],
+    size: [21.6, 14.1],
   },
-  { id: "candles", kind: "video", src: "/hero/candles.mp4", href: "#projects" },
-  { id: "photo-chess", kind: "image", src: "/hero/photo-2107.jpg", focus: { x: 0.5, y: 0.45 } },
-  { id: "lorenz", kind: "video", src: "/hero/lorenz.mp4", href: "#simulations" },
-  { id: "photo-ring", kind: "image", src: "/hero/photo-4720.jpg", focus: { x: 0.5, y: 0.55 } },
-  { id: "julia-set", kind: "image", src: "/hero/julia-set.jpg", href: "#simulations" },
-  { id: "self-mcp", kind: "image", src: "/hero/self-mcp.jpg", href: "#self-mcp" },
-  { id: "double-pendulum", kind: "video", src: "/hero/double-pendulum.mp4", href: "#simulations" },
-  { id: "mandelbrot", kind: "video", src: "/hero/mandelbrot.mp4", href: "#simulations" },
-  { id: "epicycles", kind: "video", src: "/hero/epicycles.mp4", href: "#simulations" },
-  { id: "pattern", kind: "video", src: "/hero/pattern.mp4", href: "#simulations" },
-  { id: "surface", kind: "video", src: "/hero/surface.mp4", href: "#simulations" },
-  { id: "deeplearnhs", kind: "image", src: "/hero/deeplearnhs.jpg", href: "#deeplearnhs" },
-  { id: "galaxies", kind: "video", src: "/hero/galaxies.mp4", href: "#simulations" },
-  { id: "particles", kind: "video", src: "/hero/particles.mp4", href: "#simulations" },
+  simulation("epicycles", "Fourier epicycles", [7.4, -9.1], [10.6, 13]),
+  simulation("surface", "Vibrating membrane", [19.7, -4.2], [14.1, 9.7]),
+  simulation("pattern", "Slime mould", [-36.3, -11.3], [17.4, 13]),
+  {
+    name: "IBM",
+    href: "#work-experience",
+    still: "/hero/ibm.jpg",
+    at: [33.3, 2.2],
+    size: [15.4, 13.2],
+    // Lifts the logo clear of the card in front.
+    focus: "50% 100%",
+  },
+  simulation("galaxies", "Galaxy fly-by", [-30.9, -5], [14.5, 18.7]),
+  {
+    name: "Julia set",
+    href: "#simulations",
+    still: "/hero/julia-set.jpg",
+    at: [-17.6, 2.9],
+    size: [16.1, 19.8],
+  },
+  {
+    name: "Self-maintaining MCP",
+    href: "#self-mcp",
+    still: "/hero/self-mcp.jpg",
+    at: [0.6, 9.9],
+    size: [20.2, 13.6],
+    focus: "50% 5%",
+    deepen: true,
+  },
+  simulation("particles", "Aizawa attractor", [18.6, 14], [13.6, 19.6]),
+  simulation("lorenz", "Lorenz attractor", [35.2, 14.6], [19.6, 18.3]),
 ];

@@ -1,64 +1,140 @@
+/* Words line up with the header above. */
 .hero {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: grid;
+  grid-template-areas:
+    "collage collage"
+    "role links";
+  grid-template-rows: 1fr auto;
+  grid-template-columns: 1fr auto;
   box-sizing: border-box;
+  max-width: 1120px;
   height: calc(100svh - 64px);
-  min-height: 640px;
-  max-height: 1040px;
-  padding: clamp(20px, 3vw, 44px) var(--r-gutter) 32px;
-  overflow: hidden;
-}
-
-.name {
-  display: flex;
-  flex-direction: column;
-  width: max-content;
+  min-height: 560px;
+  max-height: 1100px;
   margin: 0 auto;
-  font-size: clamp(84px, min(15vw, 23svh), 240px);
-  font-weight: 700;
-  line-height: 0.88;
-  letter-spacing: -0.045em;
-}
-.name span:last-child {
-  margin-left: 0.95em;
+  padding: 40px var(--r-gutter);
 }
 
-.ring {
+/* A thin strip of light above the cards, with a grainy beam falling from it. */
+.light {
+  --width: min(62vw, 112svh);
+  /* How far the beam may spread past each end of the strip. */
+  --spill: 14vw;
   position: absolute;
-  inset: 23% 0 1%;
+  top: 0;
+  width: calc(var(--width) + 2 * var(--spill));
+  height: min(100%, 60svh);
+  pointer-events: none;
+}
+.light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(240, 238, 232, 0.55),
+    rgba(240, 238, 232, 0.24) 22%,
+    rgba(240, 238, 232, 0.08) 55%,
+    transparent
+  );
+  /* Feathered sides, a soft edge fanning out from each end of the strip, then the grain. */
+  mask-image:
+    linear-gradient(90deg, transparent, #000 var(--spill) calc(100% - var(--spill)), transparent),
+    conic-gradient(from 90deg at var(--spill) 0, #000 70deg, transparent 150deg),
+    conic-gradient(
+      from 90deg at calc(100% - var(--spill)) 0,
+      transparent 30deg,
+      #000 110deg 180deg,
+      transparent 180deg
+    ),
+    url("/hero/grain.svg"), linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+  mask-composite: intersect, intersect, intersect, add;
+}
+.light::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: var(--spill);
+  left: var(--spill);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #8d8b87, #fff 20% 80%, #8d8b87);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.45);
 }
 
-/* Sits over the ring, so let drags through everywhere but the links. */
-.footer {
+/* Solid at its outer edges, breaking up into grain where it goes behind the cards. */
+.hero h1 {
+  position: absolute;
+  margin: 0;
+  padding: 0.1em 0.06em;
+  color: theme("colors.text.primary");
+  font-size: min(15.5vw, 34svh);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  user-select: none;
+  /* Dims the middle, over a solid-to-clear fade, over the grain that fills it in. */
+  mask-image:
+    radial-gradient(ellipse 50% 130% at 50% 50%, rgba(0, 0, 0, 0.3) 40%, #000 85%),
+    radial-gradient(ellipse 50% 130% at 50% 50%, rgba(0, 0, 0, 0.1) 45%, #000 92%),
+    url("/hero/grain.svg");
+  mask-composite: intersect, add;
+}
+
+.collage {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 32px;
+  display: grid;
+  grid-area: collage;
+  place-items: center;
+  /* May spread past the text column on wide screens. */
+  justify-self: center;
+  min-height: 0;
+}
+
+.hero p {
+  grid-area: role;
+  margin: 0;
+  color: theme("colors.text.muted");
   font-size: 16px;
   line-height: 1.5;
-  pointer-events: none;
 }
 .links {
   display: flex;
+  grid-area: links;
   gap: 20px;
+  align-self: end;
   font-size: 14px;
   font-weight: 500;
-  pointer-events: auto;
+}
+.links a {
+  text-decoration: underline;
+  text-decoration-color: theme("colors.border.bright");
+  text-underline-offset: 5px;
+}
+.links a:hover {
+  text-decoration-color: theme("colors.accent");
 }
 
 @media (max-width: 640px) {
   .hero {
-    min-height: 560px;
-    max-height: 640px;
+    grid-template-areas:
+      "collage"
+      "role"
+      "links";
+    grid-template-rows: 1fr auto auto;
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 0;
+    padding: 32px 20px;
   }
-  .name span:last-child {
-    margin-left: 0.3em;
+  .collage {
+    padding: 28px 0;
   }
-  .ring {
-    inset: 0 0 16%;
+  .hero p {
+    font-size: 15px;
+  }
+  .links {
+    margin-top: 14px;
   }
 }
