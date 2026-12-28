@@ -40,5 +40,12 @@
     "description": "We have all seen the GPT-6.3 Astra clips this week about how it can analyse videos and do some extraordinary things with it! Here’s the breakdown of how you can do the same. ",
     "excerpt": "Open AI’s Astra anouncement video. Credit: Open AIYou've probably seen the GPT-6.3 Astra clips this week from guessing your phone password to lip reading.",
     "cover": "/newsletter/behind-the-viral-gpt-63-astra-experiments.jpg"
+  },
+  {
+    "slug": "2026-in-ai-wrapped",
+    "title": "2026 in AI Wrapped",
+    "description": "Last issue of the year. This week: the six moments that defined AI in 2026, four tools to try over the break, and an AI wedding. About 4 minutes to read.",
+    "excerpt": "AI has taken huge leaps this year and lets dive into the main hitters and what we should take from them into the exciting coming year!",
+    "cover": "/newsletter/2026-in-ai-wrapped.jpg"
   }
 ]
